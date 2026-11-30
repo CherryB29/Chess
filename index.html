@@ -2142,6 +2142,28 @@
         body.practice-mode #btn-settings-game .ico { margin: 9px auto; }
         body.puzzle-mode #history-strip { display: none !important; }
 
+        /* ===== v4.25: 세로 연습 모드 압축 — 도구가 길어 판과 틀까지 작아지지 않게 ===== */
+        @media (orientation: portrait) {
+            body.practice-mode:not(.puzzle-mode):not(.wide-mode) #game-frame > .header { min-height: 36px; }
+            body.practice-mode:not(.puzzle-mode):not(.wide-mode) #game-frame > .header .header-logo { display: none; }
+            body.practice-mode:not(.puzzle-mode):not(.wide-mode) #practice-tools { gap: 5px; }
+            body.practice-mode:not(.puzzle-mode):not(.wide-mode) .pt-status { min-height: 28px; gap: 4px; }
+            body.practice-mode:not(.puzzle-mode):not(.wide-mode) .pt-chip { height: 28px; padding: 0 8px; }
+            body.practice-mode:not(.puzzle-mode):not(.wide-mode) .pt-chip.exit { width: 28px; padding: 0; flex: 0 0 auto; margin-left: auto; }
+            body.practice-mode:not(.puzzle-mode):not(.wide-mode) .pt-sp { display: none; }
+            body.practice-mode:not(.puzzle-mode):not(.wide-mode) .pt-seg button { padding: 5px 0; }
+            body.practice-mode:not(.puzzle-mode):not(.wide-mode) .pt-play .pt-btn { min-height: 46px; padding: 4px 2px; }
+            body.practice-mode:not(.puzzle-mode):not(.wide-mode) .pt-edit { gap: 4px; max-height: none; overflow: visible; }
+            body.practice-mode:not(.puzzle-mode):not(.wide-mode) .pt-btn.mini { min-height: 38px; padding: 3px 0; }
+            body.practice-mode:not(.puzzle-mode):not(.wide-mode) .pt-btn.sm { min-height: 30px; }
+            body.practice-mode:not(.puzzle-mode):not(.wide-mode) .pt-pal button { aspect-ratio: auto; height: 34px; }
+            body.practice-mode:not(.puzzle-mode):not(.wide-mode) .pt-hint { display: none; }
+            body.practice-editing.pt-selecting:not(.wide-mode) .pt-pal { display: none; }
+            body.practice-editing.pt-selecting:not(.wide-mode) .pt-selbox { padding: 4px; }
+            body.practice-editing:not(.wide-mode) .pt-selbox .pt-btn.sm:not([aria-label]) .ico { display: none; }   /* 좁은 폭에서 글자가 잘리지 않게 */
+            body.practice-editing:not(.puzzle-mode):not(.wide-mode) #history-strip { display: none !important; }
+        }
+
         /* ===== v4.21: 세로 모바일 다듬기 (가로 모드는 건드리지 않는다) ===== */
         @media (orientation: portrait) {
             /* 긴 화면: 대국 틀이 위에 몰리지 않게 남는 높이의 절반만큼 내린다 (연습·퍼즐·리플레이는 아래 패널 높이가 바뀌므로 위 고정) */
@@ -2189,7 +2211,7 @@
     </div>
     <script>
     (function () {
-      var VERSION = 'v4.24';
+      var VERSION = 'v4.26';
       var SVG = {
       'K': '<svg viewBox="0 0 45 45"><path d="M22.5 11.63V6M20 8h5" fill="none" stroke="{stroke}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5" fill="{fill}" stroke="{stroke}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10.5 5 10.5v7" fill="{fill}" stroke="{stroke}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.5 30c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0" fill="none" stroke="{stroke}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
       'Q': '<svg viewBox="0 0 45 45"><path d="M8 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0zM24.5 7.5a2 2 0 1 1-4 0 2 2 0 1 1 4 0zM41 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0zM16 8.5a2 2 0 1 1-4 0 2 2 0 1 1 4 0zM33 9a2 2 0 1 1-4 0 2 2 0 1 1 4 0z" fill="{fill}" stroke="{stroke}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 26c8.5-1.5 21-1.5 27 0l2.5-12.5L31 25l-.3-14.1-5.2 13.6-3-14.5-3 14.5-5.2-13.6L14 25 6.5 13.5 9 26z" fill="{fill}" stroke="{stroke}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 26c0 2 1.5 2 2.5 4 1 1.5 1 1 .5 3.5-1.5 1-1.5 2.5-1.5 2.5-1.5 1.5.5 2.5.5 2.5 6.5 1 16.5 1 23 0 0 0 1.5-1 0-2.5 0 0 .5-1.5-1-2.5-.5-2.5-.5-2 .5-3.5 1-2 2.5-2 2.5-4-8.5-1.5-18.5-1.5-27 0z" fill="{fill}" stroke="{stroke}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.5 30c3.5-1 18.5-1 22 0M12 33.5c6-1 15-1 21 0" fill="none" stroke="{stroke}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -11135,7 +11157,6 @@ const AA = atk && atk.pos, FO = finFoes(sq), AL = finMine(sq);
             return { mv, net, sc, mate, end: cloneGameState(game) };
         }
         const RVI = { baby: '<i class="ai">🦢</i>', rev: '<i class="ai">😵‍💫</i>', pro: '<i class="ai">🎖️</i>', vine: '<i class="ai">🌿</i>', aug: '<i class="ai">🃏</i>' };   // 해설에 남은 수가 나올 때 붙이는 작은 증강 아이콘
-        const rvJosa = t => t.replace(/(폰|나이트|비숍|룩|퀸|킹)(을|를|이|가|은|는|으로|로)/g, (x, w, j) => { const nb = w === '나이트'; return w + ({ '을': nb ? '를' : '을', '를': nb ? '를' : '을', '이': nb ? '가' : '이', '가': nb ? '가' : '이', '은': nb ? '는' : '은', '는': nb ? '는' : '은', '으로': nb ? '로' : '으로', '로': nb ? '로' : '으로' })[j]; });   // 받침에 맞춰 조사를 고친다 ('나이트'만 받침이 없다)
         function rvMatN(sc) { return Math.max(1, Math.ceil((BOT_MATE - sc) / 2)); }
         // ---- v3.74: 더 깊은 이유 — 전술 모티프(포크·핀·발견 공격·메이트 그물), 위협 비교, 평가 요소 분해, 승률 차이를 근거로 말한다 ----
         const RV_RAYS = [[-1, 0, 'r'], [1, 0, 'r'], [0, -1, 'r'], [0, 1, 'r'], [-1, -1, 'b'], [-1, 1, 'b'], [1, -1, 'b'], [1, 1, 'b']];
@@ -11179,7 +11200,7 @@ const AA = atk && atk.pos, FO = finFoes(sq), AL = finMine(sq);
                 const tg = new Map(); after.filter(c => c.from === rec.to).forEach(c => tg.set(c.to, c)); if (tg.size >= 2) F.forks = [...tg.values()].slice(0, 3);
                 F.disc = after.filter(c => c.from !== rec.to && !had.has(c.from + c.to)).slice(0, 2);
                 F.newThreat = after.filter(c => !had.has(c.from + c.to)).slice(0, 2);
-                const p0 = new Set(rvPinsOf(S0, mover).map(x => x.slider + x.pinned)); F.pins = rvPinsOf(S2, mover).filter(x => !p0.has(x.slider + x.pinned) && (x.king || x.slider === rec.to)).slice(0, 2);
+                const p0 = new Set(rvPinsOf(S0, mover).map(x => x.slider + x.pinned)); F.pins = rvPinsOf(S2, mover).filter(x => !p0.has(x.slider + x.pinned) && x.pt !== 'p' && (x.king || x.slider === rec.to)).slice(0, 2);
                 F.hang = rvCapsFor(S2, 100).filter(c => c.cap !== 'k').slice(0, 2);
                 if (F.check) { F.flight = rvKingFlight(S2); const opp = S2._turn, br = opp === 'w' ? 7 : 0, B = S2._board; let kr = -1, kc = -1; for (let c = 0; c < 8; c++) { const q = B[br][c]; if (q && q.type === 'k' && q.color === opp) { kr = br; kc = c; } }
                     if (F.mate && kr >= 0) { const ahead = br === 7 ? 6 : 1; let blocked = 0, n = 0; for (let c = Math.max(0, kc - 1); c <= Math.min(7, kc + 1); c++) { n++; const q = B[ahead][c]; if (q && q.color === opp) blocked++; } F.backRank = blocked >= 2 && rec.pc !== 'p'; } }
@@ -11187,7 +11208,7 @@ const AA = atk && atk.pos, FO = finFoes(sq), AL = finMine(sq);
             return F;
         }
         function rvTerms(S) {   // botEvaluate와 같은 항목을 이름별로 나눈 점수(백 기준, 센티폰). 합계는 botEvaluate와 같다
-            const B = S._board, T = { mat: 0, pst: 0, king: 0, pair: 0, rook: 0, pawn: 0, passed: 0, shield: 0, dev: 0, mop: 0, baby: 0 }; let npm = 0, wk = null, bk = null, wBish = 0, bBish = 0;
+            const B = S._board, T = { mob: 0, ksafe: 0, block: 0, mat: 0, pst: 0, king: 0, pair: 0, rook: 0, pawn: 0, passed: 0, shield: 0, dev: 0, mop: 0, baby: 0 }; let npm = 0, wk = null, bk = null, wBish = 0, bBish = 0;
             const bq = { w: null, b: null }, pf = { w: [0, 0, 0, 0, 0, 0, 0, 0], b: [0, 0, 0, 0, 0, 0, 0, 0] }, pawns = [], rooks = [], minorsHome = { w: 0, b: 0 };
             for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
                 const p = B[r][c]; if (!p || p.type === 'wall') continue; const w = p.color === 'w', sg = w ? 1 : -1, idx = (w ? r : 7 - r) * 8 + c, t = p.type;
@@ -11216,9 +11237,10 @@ const AA = atk && atk.pos, FO = finFoes(sq), AL = finMine(sq);
             if (phase > 0.75) { T.dev -= 9 * minorsHome.w; T.dev += 9 * minorsHome.b; const wq = B[7][3], bq2 = B[0][3]; if (!(wq && wq.type === 'q') && minorsHome.w >= 2) T.dev -= 18; if (!(bq2 && bq2.type === 'q') && minorsHome.b >= 2) T.dev += 18; }
             if (eg > 0.35 && wk && bk && Math.abs(T.mat) >= 250) { const win = T.mat > 0 ? 'w' : 'b', lk = win === 'w' ? bk : wk, wkk = win === 'w' ? wk : bk; const cd = Math.abs(lk.r - 3.5) + Math.abs(lk.c - 3.5), bonus = Math.round((cd * 12 + (14 - (Math.abs(lk.r - wkk.r) + Math.abs(lk.c - wkk.c))) * 5) * eg); T.mop += win === 'w' ? bonus : -bonus; }
             for (const c of ['w', 'b']) { const be = babyEffect[c], k = c === 'w' ? wk : bk, q = bq[c]; if (!be || !(be.remaining > 0) || !k || !q) continue; const d = Math.max(Math.abs(k.r - q.r), Math.abs(k.c - q.c)), v = (d <= 1 ? 120 : d === 2 ? 45 : d === 3 ? 15 : 0) * Math.min(1, be.remaining / 4); T.baby += c === 'w' ? v : -v; }
+            { const x = botAnaExtra(S, phase, wk, bk); T.mob = Math.round(x.mob); T.ksafe = Math.round(x.ksafe); T.block = Math.round(x.block); }
             return T;
         }
-        const RV_TERM_NAME = { pst: '기물 배치(활동성)', king: '킹의 위치', pair: '비숍 쌍', rook: '룩의 열린 줄 활용', pawn: '폰 구조', passed: '통과폰', shield: '킹 앞 폰 방패', dev: '기물 개발', mop: '종반 킹 몰기' };
+        const RV_TERM_NAME = { pst: '기물 배치(활동성)', king: '킹의 위치', pair: '비숍 쌍', rook: '룩의 열린 줄 활용', pawn: '폰 구조', passed: '통과폰', shield: '킹 앞 폰 방패', dev: '기물 개발', mop: '종반 킹 몰기', mob: '기물의 기동력', ksafe: '킹 안전', block: '중앙 폰의 길' };
         function rvTermDiff(Ta, Tb, mover, minCp) {   // Tb - Ta 를 mover 기준으로: 가장 큰 차이 항목(재료 제외) 최대 2개
             const sg = mover === 'w' ? 1 : -1, out = [];
             for (const k of Object.keys(RV_TERM_NAME)) { const d = sg * ((Tb[k] || 0) - (Ta[k] || 0)); if (Math.abs(d) >= (minCp || 25)) out.push({ k, d }); }
@@ -11276,7 +11298,10 @@ const AA = atk && atk.pos, FO = finFoes(sq), AL = finMine(sq);
             passed: ['통과폰이 승급에 한 걸음 가까워져요', '막아설 폰이 없는 통과폰이 힘을 얻어요'],
             shield: ['킹 앞의 폰 방패가 단단하게 유지돼요', '킹을 가려 주는 폰 방패를 지켜 내요'],
             dev: ['잠자던 기물이 전투에 참여해요', '기물 개발이 한 박자 빨라져요'],
-            mop: ['종반에서 상대 킹을 구석으로 몰아붙여요', '상대 킹을 가장자리로 몰며 마무리에 가까워져요']
+            mop: ['종반에서 상대 킹을 구석으로 몰아붙여요', '상대 킹을 가장자리로 몰며 마무리에 가까워져요'],
+            mob: ['내 기물이 갈 수 있는 칸이 상대보다 넓어져요', '기물의 기동력에서 앞서가요'],
+            ksafe: ['킹 주변 공방에서 유리해져요 (내 킹은 안전하게, 상대 킹은 불안하게)', '킹 안전에서 앞서가요'],
+            block: ['중앙 폰이 나갈 길이 트여요', '중앙 d·e폰의 길을 막지 않아요']
         };
         const RV_TERM_DOWN = {   // 평가 요소가 나빠질 때
             pst: ['기물이 소극적인 자리에 머물러요', '기물의 활동 공간이 줄어들어요', '기물들이 중심에서 멀어져 힘을 잃어요'],
@@ -11287,10 +11312,95 @@ const AA = atk && atk.pos, FO = finFoes(sq), AL = finMine(sq);
             passed: ['통과폰의 힘이 약해져요', '통과폰이 승급에서 멀어져요'],
             shield: ['킹 앞의 폰 방패가 얇아져요', '킹을 가려 주던 폰 방패가 약해져요'],
             dev: ['기물 개발이 늦어져요', '잠자는 기물이 그대로 남아요'],
-            mop: ['종반에서 상대 킹을 몰아붙일 기회가 줄어요', '상대 킹이 구석에서 멀어져요']
+            mop: ['종반에서 상대 킹을 몰아붙일 기회가 줄어요', '상대 킹이 구석에서 멀어져요'],
+            mob: ['내 기물이 갈 수 있는 칸이 줄어 답답해져요', '기물의 기동력에서 뒤처져요'],
+            ksafe: ['킹 주변이 상대 기물의 표적이 되기 쉬워져요', '킹 안전에서 밀려요'],
+            block: ['중앙 d·e폰의 길을 내 기물이 막아 전개가 답답해져요', '중앙 폰이 막혀요']
         };
         function rvTermSay(V, tag, k, up) { const a = (up ? RV_TERM_UP : RV_TERM_DOWN)[k]; return a ? V(tag + k, ...a) : `${RV_TERM_NAME[k] || k}${up ? '이 좋아져요' : '이 나빠져요'}`; }
         const rvWpWord = w => w >= 80 ? '승기를 굳히는 흐름' : w >= 60 ? '한 발 앞서는 흐름' : w >= 42 ? '팽팽한 균형' : w >= 25 ? '밀리지만 버티는 흐름' : '어려운 판에서 최대한 버티는 수';
+        // v4.25: 조사 바로잡기 — 기물 이름·칸 이름 뒤의 을/를·이/가·은/는·과/와·(으)로를 받침에 맞춘다
+        const RV_JOSA_RE = /(폰|나이트|비숍|룩|퀸|킹|(?<![A-Za-z])[a-h][1-8])((?:<\/b>)?)(으로|로|을|를|이|가|은|는|과|와)(?![가-힣])/g;
+        const rvJosa = t => String(t).replace(RV_JOSA_RE, (m, w, tag, j) => {
+            const last = w[w.length - 1], k = /\d/.test(last) ? ({ 1: 8, 2: 0, 3: 16, 4: 0, 5: 0, 6: 1, 7: 8, 8: 8 })[last] : (last.charCodeAt(0) - 0xAC00) % 28;
+            const pair = { '을': ['을', '를'], '를': ['을', '를'], '이': ['이', '가'], '가': ['이', '가'], '은': ['은', '는'], '는': ['은', '는'], '과': ['과', '와'], '와': ['과', '와'] }[j];
+            return w + tag + (pair ? pair[k ? 0 : 1] : (k && k !== 8 ? '으로' : '로'));
+        });
+        function rvJosaDeep(o, d) { if (typeof o === 'string') return rvJosa(o); if (d > 4 || !o || typeof o !== 'object') return o; for (const k of Object.keys(o)) o[k] = rvJosaDeep(o[k], d + 1); return o; }
+        // v4.25: 수가 '실제로 하는 일'을 판에서 직접 확인해 문장으로 만든다 (중요한 것부터). S0 = 수를 두기 직전 판
+        function rvAttacks(B, r, c) {
+            const p = B[r][c], out = []; if (!p) return out; const t = p.type;
+            const add = (y, x) => { if (y >= 0 && y < 8 && x >= 0 && x < 8 && !(B[y][x] && B[y][x].type === 'wall')) out.push({ r: y, c: x, q: B[y][x] }); };
+            if (t === 'p') { const d = p.color === 'w' ? -1 : 1; add(r + d, c - 1); add(r + d, c + 1); return out; }
+            if (t === 'n') { for (const d of [[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]]) add(r + d[0], c + d[1]); return out; }
+            if (t === 'k') { for (let y = -1; y <= 1; y++) for (let x = -1; x <= 1; x++) if (y || x) add(r + y, c + x); return out; }
+            const D = [[1,1],[1,-1],[-1,1],[-1,-1]], R = [[1,0],[-1,0],[0,1],[0,-1]];
+            for (const d of (t === 'b' ? D : t === 'r' ? R : D.concat(R))) { let y = r + d[0], x = c + d[1]; while (y >= 0 && y < 8 && x >= 0 && x < 8) { add(y, x); if (B[y][x]) break; y += d[0]; x += d[1]; } }
+            return out;
+        }
+        function rvGuards(B, r, c, color) {   // (r,c)에 닿는 color 기물의 값 목록 (지키는 쪽도 셀 수 있게 판에서 직접 센다)
+            const out = [];
+            for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) { const a = B[y][x]; if (a && a.color === color && a.type !== 'wall' && !(y === r && x === c) && rvAttacks(B, y, x).some(h => h.r === r && h.c === c)) out.push(RV_PT[a.type] || 100); }
+            return out;
+        }
+        function rvLoose(B, r, c) {   // 지금 이득을 보고 잡힐 수 있는 기물인가 (지키는 기물이 없거나 더 싼 기물이 노림)
+            const q = B[r][c]; if (!q || q.type === 'k' || q.type === 'wall') return false;
+            const foe = rvGuards(B, r, c, q.color === 'w' ? 'b' : 'w'); if (!foe.length) return false;
+            return !rvGuards(B, r, c, q.color).length || Math.min(...foe) < (RV_PT[q.type] || 0);
+        }
+        function rvMoveIdeas(S0, rec, N, V, tg) {
+            const out = [];
+            try {
+                const S1 = cloneGameState(S0), mo = S1.moves().find(x => x.from === rec.from && x.to === rec.to && (rec.p ? x.promotion === rec.p : true)); if (!mo) return out;
+                botMake(S1, mo);
+                const me = S0._turn, op = me === 'w' ? 'b' : 'w', B0 = S0._board, B1 = S1._board, at = S0.sqToRC(rec.from), to = S0.sqToRC(rec.to), pc = B1[to.r][to.c]; if (!pc) return out;
+                const sq = (r, c) => 'abcdefgh'[c] + (8 - r), val = t => RV_PT[t] || (t === 'k' ? 100 : 0), t = pc.type, K = k => tg + k;
+                const castle = t === 'k' && Math.abs(at.c - to.c) === 2;
+                // 상대의 한 수 메이트 위협을 없애는가 / 내가 새로 만드는가
+                const th0 = S0.in_check(me) ? null : rvMateIn1(rvNullTurn(S0));
+                if (th0 && !rvMateIn1(S1)) out.push(V(K('dm'), `상대의 체크메이트 위협(${N(th0.pc)} ${th0.from}→${th0.to})을 막아요.`, `${th0.to}에서 터질 뻔한 체크메이트를 미리 차단해요.`));
+                if (!S1.in_check(S1._turn)) { const mine = rvMateIn1(rvNullTurn(S1)); if (mine) out.push(V(K('mm'), `다음 수에 ${N(mine.pc)} ${mine.from}→${mine.to} 체크메이트를 노려요. 상대는 반드시 대응해야 해요.`, `${mine.to}에 체크메이트 위협을 걸어 상대를 수비로 몰아요.`)); }
+                // 위험하던 내 기물 지키기 / 새로 거는 위협
+                const loose = (S, r, c) => rvLoose(S._board, r, c);
+                for (let r = 0; r < 8 && out.length < 4; r++) for (let c = 0; c < 8; c++) { const q = B0[r][c]; if (!q || q.color !== me || q.type === 'k' || q.type === 'wall' || (r === at.r && c === at.c)) continue;
+                    if (loose(S0, r, c) && B1[r][c] && !loose(S1, r, c)) { out.push(V(K('df'), `공격받던 ${sq(r, c)}의 ${N(q.type)}을 지켜 줘요.`, `${sq(r, c)}의 ${N(q.type)}에 수비를 보태 안전하게 만들어요.`)); break; } }
+                const safe = !loose(S1, to.r, to.c);
+                if (safe && t !== 'k') {
+                    const tg2 = rvAttacks(B1, to.r, to.c).filter(h => h.q && h.q.color === op && h.q.type !== 'k' && h.q.type !== 'wall' && (val(h.q.type) > val(t) || !rvGuards(B1, h.r, h.c, op).length)).sort((a, b) => val(b.q.type) - val(a.q.type));
+                    if (tg2.length && !S1.in_check(op)) out.push(V(K('th'), `${rec.to}에서 상대 ${sq(tg2[0].r, tg2[0].c)}의 ${N(tg2[0].q.type)}을 노려요. 상대는 이 위협에 먼저 답해야 해요.`, `상대 ${sq(tg2[0].r, tg2[0].c)}의 ${N(tg2[0].q.type)}을 겨냥해 템포를 얻어요.`));
+                }
+                if (castle) out.push(V(K('cs'), '캐슬링으로 킹을 구석에 숨기고 룩을 중앙 쪽으로 불러와요.', '킹의 안전과 룩의 활동을 한 수에 해결해요.'));
+                const back = me === 'w' ? 7 : 0, mobOf = (B, r, c) => rvAttacks(B, r, c).filter(h => !h.q || h.q.color !== me).length;
+                const early = (() => { let n = 0; for (let c = 0; c < 8; c++) { const q = B0[back][c]; if (q && q.color === me && (q.type === 'n' || q.type === 'b')) n++; } return n; })();
+                if ((t === 'n' || t === 'b') && at.r === back && to.r !== back) {
+                    const cs = S0.castling[me], clear = (cols) => cols.every(c => !B1[back][c]);
+                    const open = cs && ((cs.k && (at.c === 5 || at.c === 6) && clear([5, 6])) || (cs.q && (at.c >= 1 && at.c <= 3) && clear([1, 2, 3])));
+                    out.push(open ? V(K('dc'), `${N(t)}을 전개하면서 캐슬링할 길까지 열어요.`, `${N(t)}이 나가며 캐슬링 준비가 끝나요.`) : V(K('dv'), `아직 잠들어 있던 ${N(t)}을 ${rec.to}로 전개해요.`, `${N(t)}을 ${rec.to}로 꺼내 싸움에 참여시켜요.`));
+                }
+                if (t === 'p') {   // 폰 수: 길 열기 · 중앙 · 맞서기 · 숨구멍 · 통과폰
+                    for (let c = 0; c < 8; c++) { const q = B1[back][c]; if (q && q.color === me && q.type === 'b' && mobOf(B0, back, c) === 0 && mobOf(B1, back, c) > 0) { out.push(V(K('ol'), `${sq(back, c)} 비숍이 나갈 대각선 길을 열어요.`, `갇혀 있던 ${sq(back, c)} 비숍에게 길을 터 줘요.`)); break; } }
+                    if (['d4', 'e4', 'd5', 'e5'].includes(rec.to)) out.push(V(K('ct'), `${rec.to}에서 중앙을 차지해 상대 기물이 들어올 칸을 줄여요.`, `중앙 ${rec.to}를 폰으로 잡아 공간의 주도권을 가져가요.`));
+                    const hit = rvAttacks(B1, to.r, to.c).find(h => h.q && h.q.color === op && h.q.type === 'p');
+                    if (hit) out.push(V(K('br'), `상대 ${sq(hit.r, hit.c)} 폰에 맞서 폰 구조를 흔들어요.`, `${sq(hit.r, hit.c)} 폰과 부딪쳐 줄을 열 기회를 만들어요.`));
+                    let k = null; for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) { const q = B1[r][c]; if (q && q.color === me && q.type === 'k') k = { r, c }; }
+                    if (k && k.r === back && (k.c >= 6 || k.c <= 2) && Math.abs(at.c - k.c) <= 1 && at.r === back + (me === 'w' ? -1 : 1)) out.push(V(K('lf'), '킹의 숨 쉴 구멍을 만들어 뒷줄 메이트를 예방해요.', '뒷줄에 갇히지 않도록 킹의 도망칠 칸을 마련해요.'));
+                    let passed = true; const d = me === 'w' ? -1 : 1; for (let r = to.r + d; r >= 0 && r < 8; r += d) for (let c = Math.max(0, to.c - 1); c <= Math.min(7, to.c + 1); c++) { const q = B1[r][c]; if (q && q.type === 'p' && q.color === op) passed = false; }
+                    const adv = me === 'w' ? 8 - to.r : to.r + 1; if (passed && adv >= 5) out.push(V(K('ps'), `막아설 폰이 없는 통과폰을 ${rec.to}까지 밀어 승급을 노려요.`, `통과폰이 ${rec.to}까지 전진해 상대에게 큰 부담이 돼요.`));
+                }
+                if (t === 'r') { let own = false, opp = false; for (let r = 0; r < 8; r++) { const q = B1[r][to.c]; if (q && q.type === 'p') { if (q.color === me) own = true; else opp = true; } }
+                    if (!own && at.c !== to.c) out.push(V(K('of'), `룩을 ${opp ? '반쯤 열린' : '활짝 열린'} ${'abcdefgh'[to.c]}줄에 세워 압박해요.`, `${'abcdefgh'[to.c]}줄의 통로를 룩이 차지해요.`)); }
+                if (t === 'n' || t === 'b' || t === 'r' || t === 'q') {
+                    const a = mobOf(B0, at.r, at.c), b = mobOf(B1, to.r, to.c);
+                    if (safe && b - a >= 3 && !(at.r === back && (t === 'n' || t === 'b'))) out.push(V(K('mb'), `${N(t)}이 갈 수 있는 칸이 ${a}곳에서 ${b}곳으로 늘어요.`, `더 넓은 자리로 옮겨 ${N(t)}의 활동 칸이 ${a}→${b}곳이 돼요.`));
+                }
+                if (safe && (t === 'n' || t === 'b' || t === 'p') && !(t === 'p' && ['d4', 'e4', 'd5', 'e5'].includes(rec.to))) {
+                    const cen = rvAttacks(B1, to.r, to.c).filter(h => (h.r === 3 || h.r === 4) && (h.c === 3 || h.c === 4)).map(h => sq(h.r, h.c));
+                    if (cen.length && early >= 0) out.push(V(K('cc'), `중앙 ${cen.join('·')} 칸을 감시해요.`, `중앙 ${cen.join('·')} 칸에 힘을 보태요.`));
+                }
+                if (t === 'q' && early >= 2 && !rec.cap && !out.length) out.push('퀸을 미리 자리 잡아 두는 수예요.');
+            } catch (e) {}
+            return out;
+        }
         function rvSituation(S, mover) {   // 수를 두기 전 판의 국면(남은 기물 값)과 기물 점수 차 (둔 쪽 기준, 센티폰)
             const T = rvTerms(S), B = S._board; let npm = 0;
             for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) { const p = B[r][c]; if (!p || p.type === 'wall' || p.type === 'k' || p.type === 'p') continue; npm += BOT_VAL[p.type] || 0; }
@@ -11336,6 +11446,9 @@ const AA = atk && atk.pos, FO = finFoes(sq), AL = finMine(sq);
                 rook: '룩은 폰이 없는 열린 줄에서 힘이 커져요. 어느 줄이 열려 있는지 늘 확인해 보세요.',
                 passed: '통과폰은 종반의 보물이에요. 앞길이 막히지 않게 킹과 기물로 호위해 주세요.',
                 pawn: '폰은 한번 앞으로 가면 돌아올 수 없어요. 겹폰·고립폰이 생기지 않는지 한 번 더 확인하세요.',
+                mob: '후보 수를 고를 때 "이 수 뒤에 내 기물이 갈 수 있는 칸이 늘어나는가"를 같이 보세요.',
+                ksafe: '상대 기물 두 개 이상이 내 킹 주변을 보기 시작하면 위험 신호예요. 먼저 수비를 보강하세요.',
+                block: '아직 움직이지 않은 d·e폰 앞에 기물을 두면 비숍까지 함께 갇혀요. 폰의 길을 먼저 열어 주세요.',
                 pst: '기물은 중앙과 열린 길에서 힘이 세요. 가장자리나 구석에 머물게 두지 마세요.',
                 pair: '비숍 두 개는 서로의 약점을 메워 줘요. 가벼운 교환으로 쉽게 내주지 마세요.',
                 mop: '종반에 앞서 있다면 상대 킹을 구석으로 모는 데 집중하세요. 킹도 훌륭한 전투원이에요.'
@@ -11355,6 +11468,52 @@ const AA = atk && atk.pos, FO = finFoes(sq), AL = finMine(sq);
             return t;
         }
         const rvMvKo = (rec, N, S) => { const p = rec.pc || ((S && S.get(rec.from)) || {}).type; return `${p ? N(p) + ' ' : ''}${rec.from}→${rec.to}`; };
+        // v4.26: 둔 수와 추천 수를 나란히 놓고, 두 수를 둔 직후의 판이 실제로 어떻게 다른지 센다 (큰 차이부터)
+        function rvCompare(S0, played, rec, mover, N) {
+            const out = [];
+            try {
+                const after = mv => { const S = cloneGameState(game); S._board = cloneBoard(S0._board); S._turn = S0._turn; S.castling = { w: { ...S0.castling.w }, b: { ...S0.castling.b } }; S.ep_square = S0.ep_square; S.castleUids = S0.castleUids;
+                    const x = S.moves().find(y => y.from === mv.from && y.to === mv.to); if (!x) return null; botMake(S, x); return S; };
+                const A = after(played), B = after(rec); if (!A || !B) return out;
+                const opp = mover === 'w' ? 'b' : 'w', sq = (r, c) => 'abcdefgh'[c] + (8 - r), back = mover === 'w' ? 7 : 0;
+                const look = S => {
+                    const Bd = S._board, o = { mob: new Map(), total: 0, center: new Set(), loose: [], threat: [], king: 0 }; let ek = null, mk = null;
+                    for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) { const q = Bd[r][c]; if (q && q.type === 'k') { if (q.color === opp) ek = { r, c }; else mk = { r, c }; } }
+                    for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+                        const q = Bd[r][c]; if (!q || q.type === 'wall') continue;
+                        if (q.color === mover) {
+                            const hits = rvAttacks(Bd, r, c), free = q.type === 'p' || rootedPieces[q.uid] > 1 ? 0 : hits.filter(h => !h.q || h.q.color !== mover).length;
+                            for (const h of hits) if ((h.r === 3 || h.r === 4) && (h.c === 3 || h.c === 4)) o.center.add(sq(h.r, h.c));
+                            if (q.type === 'n' || q.type === 'b' || q.type === 'r' || q.type === 'q') { o.mob.set(q.uid, { n: free, t: q.type, sq: sq(r, c) }); o.total += free; }
+                            if (ek && q.type !== 'k' && q.type !== 'p' && hits.some(h => Math.abs(h.r - ek.r) <= 1 && Math.abs(h.c - ek.c) <= 1)) o.king++;
+                            if (q.type !== 'k' && rvLoose(Bd, r, c)) o.loose.push({ t: q.type, sq: sq(r, c), uid: q.uid });
+                        } else if (q.type !== 'k' && q.type !== 'p' && rvLoose(Bd, r, c)) o.threat.push({ t: q.type, sq: sq(r, c) });
+                    }
+                    return o;
+                };
+                const a = look(A), b = look(B), add = (w, t, skip) => out.push({ w, t, skip });
+                const worse = a.loose.filter(x => !b.loose.some(y => y.uid === x.uid));
+                if (worse.length) add(90, `둔 수 뒤에는 ${worse[0].sq}의 ${N(worse[0].t)}이 잡힐 수 있는 상태가 되지만, 추천 수라면 그 걱정이 없어요.`);
+                const th = b.threat.filter(x => !a.threat.some(y => y.sq === x.sq));
+                if (th.length) add(70, `추천 수는 상대 ${th[0].sq}의 ${N(th[0].t)}을 노리지만, 둔 수에는 그 압박이 없어요.`, /노려요|겨냥/);
+                let big = null;
+                for (const [uid, vb] of b.mob) { const va = a.mob.get(uid); if (!va || vb.t === 'q') continue; const d = vb.n - va.n; if (d >= 3 && (!big || d > big.d)) big = { d, va, vb }; }
+                if (big) add(40 + big.d, big.va.sq === big.vb.sq ? `추천 수 쪽은 ${big.vb.sq}의 ${N(big.vb.t)}이 갈 수 있는 칸이 ${big.vb.n}곳인데, 둔 수 뒤에는 ${big.va.n}곳이에요.`
+                    : `${N(big.vb.t)}이 추천 수대로라면 ${big.vb.sq}에서 ${big.vb.n}칸을 누비지만, 둔 수 뒤 ${big.va.sq}에서는 ${big.va.n}칸뿐이에요.`);
+                if (b.center.size - a.center.size >= 1) add(30 + 5 * (b.center.size - a.center.size), `중앙(d4·e4·d5·e5) 중 내가 감시하는 칸이 추천 수는 ${b.center.size}곳, 둔 수는 ${a.center.size}곳이에요.`);
+                if (b.king - a.king >= 1) add(35, `추천 수는 상대 킹 주변을 겨누는 기물이 ${b.king}개가 되지만, 둔 수는 ${a.king}개예요.`);
+                const home = S => { let n = 0; for (let c = 0; c < 8; c++) { const q = S._board[back][c]; if (q && q.color === mover && (q.type === 'n' || q.type === 'b')) n++; } return n; };
+                if (home(A) > home(B)) { const q = S0._board[8 - +rec.from[1]][rec.from.charCodeAt(0) - 97]; add(45, q && (q.type === 'n' || q.type === 'b') && +rec.from[1] === 8 - back ? `추천 수는 ${rec.from}의 ${N(q.type)}을 ${rec.to}로 꺼내 전개를 늘리지만, 둔 수 뒤에도 그 기물은 뒷줄에 남아 있어요.` : '추천 수는 뒷줄 기물을 더 꺼내지만, 둔 수는 전개가 그대로예요.', /전개해요|꺼내/); }
+                const isCastle = mv => { const q = S0._board[8 - +mv.from[1]][mv.from.charCodeAt(0) - 97]; return !!q && q.type === 'k' && Math.abs(mv.from.charCodeAt(0) - mv.to.charCodeAt(0)) === 2; };
+                if (isCastle(rec) && !isCastle(played)) add(65, '추천 수는 캐슬링으로 킹을 구석에 숨기지만, 둔 수 뒤의 킹은 아직 가운데에 남아 있어요.', /캐슬링/);
+                const canCastle = S => { const cs = S.castling[mover], R = S._board[back]; return !!cs && ((cs.k && !R[5] && !R[6]) || (cs.q && !R[1] && !R[2] && !R[3])); };
+                const lostRight = cs => !cs.k && !cs.q;
+                if (lostRight(A.castling[mover]) && !lostRight(B.castling[mover]) && !isCastle(played) && !isCastle(rec)) add(60, '둔 수로는 캐슬링 권리를 잃지만, 추천 수는 지킬 수 있어요.');
+                else if (canCastle(B) && !canCastle(A)) add(38, '추천 수 뒤에는 바로 캐슬링할 수 있지만, 둔 수 뒤에는 아직 길이 막혀 있어요.');
+                if (b.total - a.total >= 5 && !big) add(28, `전체 기물이 갈 수 있는 칸이 추천 수 ${b.total}곳, 둔 수 ${a.total}곳이에요.`);
+            } catch (e) {}
+            return out.sort((x, y) => y.w - x.w);
+        }
         function rvDeepFill(W, c) {   // W.badDeep / W.goodDeep: [라벨, 내용] 줄 목록. v3.86: 문장을 돌려 쓰고, 포지션 요인을 말로 풀고, 형세(국면·기물 점수)를 덧붙인다. 배울 점(tip)은 rvWhyBuild가 원인을 정한 뒤 만든다
             const { prev, f, m, pl, bl, mover, opp, goodMode, posPlayed, N, V } = c;
             W.badDeep = []; W.goodDeep = []; W.tip = '';
@@ -11843,10 +12002,11 @@ const AA = atk && atk.pos, FO = finFoes(sq), AL = finMine(sq);
                     const root = game.moves(), pm = root.find(x => x.from === f.from && x.to === f.to && x.promotion === 'q') || root.find(x => x.from === f.from && x.to === f.to);
                     const att = (sq, c) => { try { const { r, c: cc } = game.sqToRC(sq); return game.isSquareAttacked(r, cc, c); } catch (e) { return false; } };
                     const preHang = new Set();
-                    try { for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) { const pc = game._board[r][c]; if (pc && pc.color === mover && pc.type !== 'k' && pc.type !== 'wall') { const sq = 'abcdefgh'[c] + (8 - r); if (att(sq, opp) && (!att(sq, mover) || pc.type === 'q' || pc.type === 'r')) preHang.add(sq); } } } catch (e) {}
+                    try { for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) { const pc = game._board[r][c]; if (pc && pc.color === mover && pc.type !== 'k' && pc.type !== 'wall') { const sq = 'abcdefgh'[c] + (8 - r); if (att(sq, opp) && (rvLoose(game._board, r, c) || pc.type === 'q' || pc.type === 'r')) preHang.add(sq); } } } catch (e) {}
                     const facts = rec => { let check = false, mates = false; try { const S2 = cloneGameState(game), bm = S2.moves().find(x => x.from === rec.from && x.to === rec.to && (rec.p ? x.promotion === rec.p : true)); if (bm) { const u = botMake(S2, bm); try { check = S2.in_check(S2._turn); mates = check && S2.moves().length === 0; } finally { botUnmake(S2, u); } } } catch (e) {} return { check, mates }; };
                     const prec = pm ? { from: f.from, to: f.to, pc: pm.piece, cap: pm.captured || null, p: pm.promotion || null, sc: null } : null;
                     const pf = prec ? facts(prec) : { check: false, mates: false }, mf = m ? facts(m) : null;   // (판이 아직 수 두기 전 상태일 때 먼저 구한다)
+                    let S0 = null; try { S0 = cloneGameState(game); } catch (e) {}
                     let sit = null; try { sit = rvSituation(cloneGameState(game), mover); } catch (e) {}   // v3.86: 수를 두기 전 판의 국면·기물 점수 차
                     const pl = pm ? rvPVLine(prev.s, pm, mover) : { mv: [], net: 0, sc: null, mate: false };
                     const bl = m ? rvPVLine(prev.s, { from: m.from, to: m.to, promotion: m.p || undefined }, mover) : null;
@@ -11865,23 +12025,18 @@ const AA = atk && atk.pos, FO = finFoes(sq), AL = finMine(sq);
                                 else if (line.net <= 0) out.push(V(K('c2'), `상대 ${N(rec.cap)}을 잡아요 (교환으로 위협을 정리).`, `${N(rec.cap)}을 잡아 위협을 정리하는 교환이에요.`, `${N(rec.cap)}을 맞바꿔 판을 깔끔하게 정리해요.`));
                                 else out.push(V(K('c3'), `상대 ${N(rec.cap)}을 잡아요.`, `${N(rec.cap)}을 잡아 기물을 챙겨요.`, `${rec.to}의 ${N(rec.cap)}을 거둬들여요.`));
                             }
-                            const nxt = line.mv.find((x, k) => k >= 2 && x.by === mover && x.cap && x.cap !== 'k');
-                            if (!rec.cap && nxt && line.net >= 1) out.push(V(K('nx'), `다음 수에 ${nxt.to}의 ${N(nxt.cap)}을 잡는 위협이 생겨요.`, `${nxt.to}의 ${N(nxt.cap)}을 노려, 다음 수에 잡을 수 있는 길이 열려요.`, `곧 ${nxt.to}의 ${N(nxt.cap)}을 가져갈 수 있다는 압박을 줘요.`));
                             if (rec.p) out.push(V(K('pr'), `폰을 ${N(rec.p)}으로 승급시켜요.`, `폰이 ${N(rec.p)}으로 승급해 전력이 확 늘어요.`));
-                            if (rec.pc === 'k' && Math.abs(rec.from.charCodeAt(0) - rec.to.charCodeAt(0)) === 2) out.push(V(K('cs'), '캐슬링으로 킹을 안전하게 하고 룩을 활용해요.', '캐슬링으로 킹을 안전한 구석에 옮기고 룩까지 중앙으로 불러와요.', '킹의 안전과 룩의 활동성을 한 번에 챙기는 캐슬링이에요.'));
                             if (fc.check && !rec.cap) out.push(V(K('ck'), '체크를 걸어 상대의 선택지를 좁혀요.', '체크로 상대가 둘 수 있는 수를 제한해요.', '체크로 주도권을 쥐고 상대를 방어에 묶어 둬요.'));
                             if (preHang.has(rec.from) && !rec.cap && rec.pc !== 'k') out.push(V(K('es'), `공격받던 ${N(rec.pc)}을 안전한 곳으로 피해요.`, `위험했던 ${N(rec.pc)}이 안전한 자리로 빠져나가요.`, `${N(rec.pc)}이 공격받던 자리를 벗어나 손해를 막아요.`));
                             else if (preHang.size && !rec.cap && other !== null && line.net - other >= 1) out.push(V(K('pt'), '지금 위험한 기물을 지키면서 손해를 막아요.', '공격받는 기물을 지켜 내며 손해를 미리 막아요.', '위협받던 기물을 챙기면서 다음 진행도 편해져요.'));
-                            if (early && !out.length) {
-                                if ((rec.pc === 'n' || rec.pc === 'b') && /[18]$/.test(rec.from)) out.push(V(K('dv'), `아직 움직이지 않은 ${N(rec.pc)}을 활동적인 자리로 내보내요(개발).`, `제자리에 있던 ${N(rec.pc)}을 풀어 주며 기물 개발에 속도를 내요.`, `${N(rec.pc)}을 일찍 꺼내 전투에 참여시켜요(개발).`));
-                                else if (rec.pc === 'p' && ['d4', 'e4', 'd5', 'e5'].includes(rec.to)) out.push(V(K('ct'), '중앙을 차지해 기물의 활동 공간을 넓혀요.', '폰으로 중앙을 선점해 기물이 뛰놀 공간을 만들어요.', '중앙을 장악해 이후 기물 전개가 편해져요.'));
-                            }
+                            if (S0 && out.length < 3) for (const t of rvMoveIdeas(S0, rec, N, V, tg)) { if (out.length >= 3) break; out.push(t); }
                             if (rec.cap && sit && sit.adv >= 250 && line.net >= 0 && out.length < 2) out.push(V(K('sm'), '앞서 있는 만큼 교환으로 판을 단순하게 만들어 승리에 가까워져요.', '이미 앞선 판이라 기물을 맞바꿔 판을 줄이는 게 유리해요.'));
                             if (other !== null && line.net - other >= 2 && !out.some(t => /점/.test(t))) out.push(V(K('ot'), `예상 진행에서 다른 수보다 기물이 ${line.net - other}점 유리해요.`, `이후 진행을 비교하면 이 수 쪽이 기물 ${line.net - other}점 더 나아요.`, `몇 수 뒤 기물 점수가 다른 선택보다 ${line.net - other}점 앞서요.`));
                         }
                         return out;
                     };
                     try { rvDeepFill(W, { prev, f, m, pl, bl, mover, opp, goodMode, posPlayed, N, V }); } catch (e) { W.deepErr = String(e && e.message || e); }
+                    let CMP = []; if (!goodMode && m && prec) { try { deserializeGameState(prev.s, true); CMP = rvCompare(cloneGameState(game), prec, m, mover, N); } catch (e) {} }
                     let PLAN = null; try { PLAN = rvPlanRead({ prev, f, mover, opp, frames, idx: i }); } catch (e) { W.planErr = String(e && e.message || e); }   // v3.91: 몇 수에 걸친 의도(준비 → 교환 제안 → 축복 퀸 제거)
                     if (goodMode) {
                         const mn = pl.sc !== null && pl.sc <= -(BOT_MATE - 500) ? Math.max(1, Math.ceil((BOT_MATE + pl.sc + 1) / 2)) : 0;
@@ -11903,7 +12058,7 @@ const AA = atk && atk.pos, FO = finFoes(sq), AL = finMine(sq);
                         // 둔 수 쪽
                         if (posPlayed) {
                             W.badPos = true; const g = prec ? goodWhy(prec, pf, pl, bl.net, 0, 'p') : [];
-                            W.bad = (g.length ? g : [V('b_pp', '큰 손해 없이 무난한 수예요.', '위험한 구석 없이 안정적으로 둔 수예요.', '크게 흠잡을 곳 없는 무난한 수예요.')]).slice(0, 3);
+                            W.bad = (g.length ? g : [W.posUp ? `손해 없는 수이고, 예상 진행에서 ${W.posUp}.` : V('b_pp', '기물 손해 없이 판을 유지하는 수예요. 다만 새로 만드는 위협은 없어요.', '안전하지만 상대에게 숙제를 주지는 않는 수예요.')]).slice(0, 3);
                         } else {
                             const first = pl.mv[0], reply = pl.mv[1], mateN = amv ? 1 : (pl.sc !== null && pl.sc >= BOT_MATE - 500 ? rvMatN(pl.sc) : 0), when = mateN === 1 ? '바로' : `${mateN}수 안에`;
                             let cause = '';
@@ -11937,6 +12092,11 @@ const AA = atk && atk.pos, FO = finFoes(sq), AL = finMine(sq);
                         }
                         // 추천 수 쪽
                         W.good = goodWhy(m, mf, bl, pl.net, typeof m.sc === 'number' && m.sc >= BOT_MATE - 500 ? rvMatN(m.sc) : 0, 'r').slice(0, 3);
+                        // 둔 수 ↔ 추천 수 직접 비교: 첫 번째 차이는 추천 수 설명 맨 앞에, 두 번째는 '비교' 줄에
+                        if (CMP.length && W.cause !== 'mate') {
+                            W.good = [CMP[0].t].concat(CMP[0].skip ? W.good.filter(t => !CMP[0].skip.test(t)) : W.good).slice(0, 3);
+                            if (CMP[1] && W.badDeep) W.badDeep.splice(1, 0, ['비교', CMP[1].t]);
+                        }
                     }
                     // v3.81: 덩굴·수퍼 워너비 같은 증강이 이 수에 끼친 영향 (탐색기는 이제 이런 효과를 수마다 줄여 가며 보지만, 말로도 짚어 준다)
                     try {
@@ -11974,6 +12134,7 @@ const AA = atk && atk.pos, FO = finFoes(sq), AL = finMine(sq);
                     : lossTxt >= 2 ? V('f_gl', `전술적인 이득은 없어도 위치가 더 좋아요 (승률 약 ${lossTxt}%p 차이).`, `화려한 전술은 없지만 위치가 한결 나아요. 승률로 약 ${lossTxt}%p 차이예요.`)
                     : V('f_gb', '분석상 가장 유리한 수예요.', '엔진이 가장 유리하다고 본 수예요.'));
             }
+            rvJosaDeep(W, 0);
         }
         function rvSugArrow(L, from, to, color, width, opacity, knight) {   // 보드 좌표(0~100) 위에 화살표 하나. 나이트는 ㄴ자
             const a = getCoords(from), b = getCoords(to), ax = a.x + 6.25, ay = a.y + 6.25, bx = b.x + 6.25, by = b.y + 6.25;
@@ -12212,12 +12373,12 @@ const AA = atk && atk.pos, FO = finFoes(sq), AL = finMine(sq);
         //      기물 손익·기동력·체크·장기 효과를 따로 뽑아 '왜 좋은/나쁜 선택이었는지'를 여러 면에서 설명한다 ----
         const rvPawns = cp => (Math.abs(cp) / 100).toFixed(1).replace(/\.0$/, '');
         function rvAugFeat(color, enemy) {   // 지금 판의 특징: 기물 가치 차, 기동력 차, 체크 여부
-            let mat = 0;
-            for (const row of game.board()) for (const p of row) if (p && p.type !== 'k' && p.type !== 'wall') mat += (p.color === color ? 1 : -1) * (BOT_VAL[p.type] || 0);
+            let mat = 0, mine = 0, foe = 0;
+            for (const row of game.board()) for (const p of row) if (p && p.type !== 'k' && p.type !== 'wall') { const v = BOT_VAL[p.type] || 0; if (p.color === color) mine += v; else foe += v; mat += (p.color === color ? 1 : -1) * v; }
             let mob = 0, eChk = false, mChk = false;
             try { const S = cloneGameState(game); S._turn = color; mob += S.moves().length; eChk = S.in_check(enemy); S._turn = enemy; mob -= S.moves().length; mChk = S.in_check(color); } catch (e) {}
             let T = null, pw = 0; try { T = rvTerms(cloneGameState(game)); } catch (e) {} for (const row of game.board()) for (const p of row) if (p && p.type === 'p' && p.color === color) pw++;
-            return { mat, mob, eChk, mChk, T, pw };
+            return { mat, mine, foe, mob, eChk, mChk, T, pw };
         }
         function rvAugSample(aug, color, enemy, target, depth) {   // 한 번 써 본 결과: 탐색 점수 + 판의 특징
             const sc = botSimAugment(aug, color, enemy, target, depth); if (sc === null) return null;
@@ -12261,6 +12422,7 @@ const AA = atk && atk.pos, FO = finFoes(sq), AL = finMine(sq);
                 else if (nm === '차원 장벽' && target) sc += botWallValue(cloneGameState(game), color, enemy);
                 out = { sc, res };
                 if (!opts.light) out.f = rvAugFeat(color, enemy);
+                if (opts.hold) { try { out.hold = rvHoldFacts(color, enemy, opts.hold); } catch (e) {} }
                 if (opts.facts) out.tac = opts.swap ? rvAugTacFacts(enemy, color) : rvAugTacFacts(color, enemy);
             } catch (e) { out = null; }
             finally { floatLog = null; updateBoardVisuals = ubv; botRestore(snap); }
@@ -12360,9 +12522,115 @@ const AA = atk && atk.pos, FO = finFoes(sq), AL = finMine(sq);
             }
             return n >= 3 ? { n, goodMe, badMe } : null;
         }
+        function rvStatTxt(r) {   // v4.25: 시험해 본 결과를 확률·값어치로 (파괴가 없는 증강은 빈 글)
+            const t = r && r.stat; if (!t || (!t.hit && !t.self && !t.up)) return '';
+            if (t.up && !t.hit) return `${t.up >= 0.995 ? '내 전력이' : `약 ${Math.round(t.up * 100)}% 확률로 내 전력이`} 폰 ${rvPawns(t.gain)}개 가치만큼 늘어요${t.self >= 0.04 ? ` (약 ${Math.round(t.self * 100)}% 확률로 내 기물을 잃기도 해요)` : ''}`;
+            const pct = x => Math.round(x * 100), out = [];
+            if (t.det) { if (t.hit) out.push(`상대 기물이 폰 ${rvPawns(t.kill)}개 가치만큼 사라져요`); if (t.self) out.push(`내 기물도 폰 ${rvPawns(t.loss)}개 가치만큼 사라져요`); return out.join(' · '); }
+            if (t.hit) out.push(t.hit >= 0.995 ? `상대 기물이 반드시 사라져요 (평균 폰 ${rvPawns(t.kill)}개 가치)` : `약 ${pct(t.hit)}% 확률로 상대 기물이 사라져요 (맞으면 평균 폰 ${rvPawns(t.kill)}개 가치)`);
+            else out.push('상대 기물이 사라지지는 않아요');
+            if (t.self >= 0.04) out.push(`내 기물도 약 ${pct(t.self)}% 확률로 휘말려요`);
+            return out.join(' · ');
+        }
+        // v4.26: 오래 가는 증강(덩굴·가호·운명공동체·운동 부족)은 '효과가 남아 있는 동안 무엇이 묶이고 지켜지며, 무엇을 잡을 수 있는가'를 판에서 직접 센다
+        const RV_HOLD = new Set(['덩굴', '여신의 가호', '빛의 수호', '운명공동체', '운동 부족']);
+        function rvHoldBase() { return { root: new Set(Object.keys(rootedPieces)), inv: new Set(Object.keys(invinciblePieces)), lazy: new Set(Object.keys(sluggish)), fate: fateLinks.length }; }
+        function rvHoldFacts(color, enemy, base) {
+            const S = cloneGameState(game), B = S._board, turn = S._turn, mine = turn === color ? S : rvNullTurn(S), theirs = turn === enemy ? S : rvNullTurn(S);
+            const sq = (r, c) => rvSqOf(r, c), val = q => RV_PT[q.type] || 0, myTurn = turn === color;
+            const hit = (Bd, r, c, col) => { const o = []; for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) { const a = Bd[y][x]; if (a && a.color === col && a.type !== 'wall' && !(rootedPieces[a.uid] > 0) && !(y === r && x === c) && rvAttacks(Bd, y, x).some(h => h.r === r && h.c === c)) o.push({ v: a.type === 'k' ? 100 : val(a), t: a.type, sq: sq(y, x) }); } return o; };
+            const gainOn = (Bd, r, c) => { const q = Bd[r][c]; if (!q || q.type === 'k' || q.type === 'wall' || invinciblePieces[q.uid] > 0) return 0; const a = hit(Bd, r, c, q.color === 'w' ? 'b' : 'w'); if (!a.length) return 0;
+                const d = hit(Bd, r, c, q.color), m = Math.min(...a.map(x => x.v)); return !d.length ? val(q) : Math.max(0, val(q) - m); };
+            const legalTo = (X, to) => { try { return X.moves().filter(m => m.to === to && m.captured); } catch (e) { return []; } };
+            const out = { myTurn, root: [], guard: [], fate: [], lazy: [], freed: [], harvest: 0, saved: 0, isGuard: false };
+            const all = []; for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) { const q = B[r][c]; if (q && q.type !== 'wall') all.push({ r, c, q, sq: sq(r, c) }); }
+            const byUid = u => all.find(e => String(e.q.uid) === String(u));
+            // ① 덩굴: 지금 잡을 수 있는지, 한 수 겨눠 두면 잡을 수 있는지
+            const rooted = all.filter(e => rootedPieces[e.q.uid] > 0 && !base.root.has(String(e.q.uid)) && e.q.color === enemy);
+            let myMoves = null;
+            for (const e of rooted) {
+                const it = { sq: e.sq, t: e.q.type, n: rootedPieces[e.q.uid], now: 0, prep: null };
+                const g = gainOn(B, e.r, e.c), caps = g > 0 ? legalTo(mine, e.sq) : [];
+                if (g > 0 && caps.length) it.now = g;
+                else if (e.q.type !== 'k') {
+                    if (!myMoves) { try { myMoves = mine.moves().filter(m => !m.captured); } catch (x) { myMoves = []; } }
+                    for (const m of myMoves) {
+                        let u = null;
+                        try { u = botMake(mine, m); const Bd = mine._board, to = mine.sqToRC(m.to), pg = gainOn(Bd, e.r, e.c);
+                            if (pg > 0 && gainOn(Bd, to.r, to.c) === 0 && rvAttacks(Bd, to.r, to.c).some(h => h.r === e.r && h.c === e.c) && (!it.prep || pg > it.prep.gain || (pg === it.prep.gain && (RV_PT[m.piece] || 99) < it.prep.pv))) it.prep = { from: m.from, to: m.to, pc: m.piece, gain: pg, pv: RV_PT[m.piece] || 99 };
+                        } catch (x) {} finally { if (u) { try { botUnmake(mine, u); } catch (x) {} } }
+                    }
+                }
+                out.root.push(it); out.harvest = Math.max(out.harvest, it.now || (it.prep ? it.prep.gain : 0));
+                // 묶인 기물이 노리던 내 기물은 당분간 안전하다
+                for (const h of rvAttacks(B, e.r, e.c)) { const t = h.q; if (t && t.color === color && t.type !== 'k' && val(t) >= 1) { const w = Object.assign({}, rootedPieces); delete w[e.q.uid]; const sv = rootedPieces; let was = 0; try { rootedPieces = w; was = gainOn(B, h.r, h.c); } finally { rootedPieces = sv; } if (was > 0 && gainOn(B, h.r, h.c) === 0) { out.freed.push({ by: e.sq, byT: e.q.type, sq: sq(h.r, h.c), t: t.type }); out.saved = Math.max(out.saved, was); } } }
+            }
+            // ② 가호(무적): 위험에서 벗어난 기물 / 되잡힐 걱정 없이 잡을 수 있는 기물
+            const guarded = all.filter(e => invinciblePieces[e.q.uid] > 0 && !base.inv.has(String(e.q.uid)) && e.q.color === color);
+            out.isGuard = guarded.length > 0;
+            for (const e of guarded) {
+                const sv = invinciblePieces; let was = 0, by = null; try { invinciblePieces = {}; was = gainOn(B, e.r, e.c); if (was > 0) by = hit(B, e.r, e.c, enemy).sort((a, b) => a.v - b.v)[0]; } finally { invinciblePieces = sv; }
+                const it = { sq: e.sq, t: e.q.type, saved: was, by, strike: null };
+                if (myTurn) { try { for (const m of mine.moves()) { if (m.from !== e.sq || !m.captured || m.captured === 'k') continue; const v = RV_PT[m.captured] || 0; if (!it.strike || v > it.strike.v) it.strike = { to: m.to, cap: m.captured, v }; } } catch (x) {} }
+                out.guard.push(it); out.saved = Math.max(out.saved, was); if (it.strike) out.harvest = Math.max(out.harvest, it.strike.v);
+            }
+            // ③ 운명공동체: 지금 하나를 잡으면 둘이 사라지는가
+            for (const l of fateLinks.slice(base.fate)) {
+                const a = byUid(l[0]), b = byUid(l[1]); if (!a || !b || a.q.color !== enemy) continue;
+                const it = { a: { sq: a.sq, t: a.q.type }, b: { sq: b.sq, t: b.q.type }, now: null };
+                for (const [x, y] of [[a, b], [b, a]]) {
+                    if (invinciblePieces[x.q.uid] > 0) continue; const caps = legalTo(mine, x.sq); if (!caps.length) continue;
+                    const cheap = caps.slice().sort((p, q) => (RV_PT[p.piece] || 99) - (RV_PT[q.piece] || 99))[0], re = hit(B, x.r, x.c, enemy).some(d => d.sq !== y.sq);   /* 연결된 짝은 함께 사라지므로 되잡지 못한다 */
+                    const g = val(x.q) + val(y.q) - (re ? (RV_PT[cheap.piece] || 0) : 0); if (g > 0 && (!it.now || g > it.now.gain)) it.now = { sq: x.sq, from: cheap.from, pc: cheap.piece, gain: g };
+                }
+                out.fate.push(it); if (it.now) out.harvest = Math.max(out.harvest, it.now.gain);
+            }
+            // ④ 운동 부족: 빠져나갈 자리가 있는가
+            for (const u in sluggish) {
+                if (base.lazy.has(u)) continue; const e = byUid(u); if (!e || e.q.color !== enemy) continue;
+                let ms = []; try { ms = theirs.moves().filter(m => m.from === e.sq); } catch (x) {}
+                let safe = 0; for (const m of ms) { let un = null; try { un = botMake(theirs, m); const to = theirs.sqToRC(m.to); if (gainOn(theirs._board, to.r, to.c) === 0) safe++; } catch (x) {} finally { if (un) { try { botUnmake(theirs, un); } catch (x) {} } } }
+                out.lazy.push({ sq: e.sq, t: e.q.type, n: ms.length, safe });
+                if (!ms.length) out.harvest = Math.max(out.harvest, val(e.q));
+            }
+            return out;
+        }
+        function rvHoldText(h) {
+            if (!h) return []; const o = [], P = t => RV_PN[t] || '기물', when = h.myTurn ? '지금 바로' : '내 차례에';
+            if (h.root.length) {
+                o.push(`상대 ${h.root.map(x => `${x.sq}의 ${P(x.t)}`).join('·')}이 ${h.root[0].n}수 동안(내 차례 약 ${Math.ceil(h.root[0].n / 2)}번) 움직이지도 공격하지도 못해요`);
+                for (const x of h.root) {
+                    if (x.now) o.push(`묶인 ${x.sq}의 ${P(x.t)}은 ${when} 잡을 수 있어요 (폰 ${x.now}개 가치 이득)`);
+                    else if (x.prep) o.push(`${P(x.prep.pc)} ${x.prep.from}→${x.prep.to}로 겨누면 ${x.sq}의 ${P(x.t)}은 도망칠 수 없어요. 상대가 막거나 지키지 못하면 다음에 잡혀요`);
+                }
+                if (!h.root.some(x => x.now || x.prep)) o.push('묶인 기물을 곧바로 노릴 길은 아직 없어요. 풀리기 전에 공격할 기물을 가까이 보내 두세요');
+                if (h.freed.length) o.push(`묶인 ${h.freed[0].by}의 ${P(h.freed[0].byT)}이 노리던 내 ${h.freed[0].sq}의 ${P(h.freed[0].t)}은 당분간 안전해요`);
+            }
+            if (h.isGuard) {
+                const big = h.guard.filter(x => x.t !== 'p'), saved = h.guard.filter(x => x.saved > 0).sort((a, b) => b.saved - a.saved), st = h.guard.filter(x => x.strike).sort((a, b) => b.strike.v - a.strike.v);
+                if (big.length) o.push(`${big.map(x => `${x.sq}의 ${P(x.t)}`).join('·')}이 2수 동안 잡히지 않아요`);
+                if (saved.length) o.push(`공격받던 ${saved.slice(0, 3).map(x => `${x.sq}의 ${P(x.t)}`).join('·')}${saved.length > 3 ? ' 등' : ''}이 위험에서 벗어나요${saved[0].by ? ` (상대 ${saved[0].by.sq}의 ${P(saved[0].by.t)}이 노리던 중)` : ''}. 효과가 끝나기 전에 지키거나 피해야 해요`);
+                else o.push('보호받는 기물 중 지금 위험한 것은 없어서, 당장 구하는 효과는 없어요');
+                if (st.length) o.push(`무적인 ${st[0].sq}의 ${P(st[0].t)}로 ${st[0].strike.to}의 ${P(st[0].strike.cap)}을 잡으면 상대가 되잡을 수 없어요`);
+            }
+            for (const x of h.fate) {
+                o.push(`상대 ${x.a.sq}의 ${P(x.a.t)}과 ${x.b.sq}의 ${P(x.b.t)}이 연결돼 한쪽만 잡아도 둘 다 사라져요`);
+                o.push(x.now ? `${P(x.now.pc)} ${x.now.from}→${x.now.sq}로 ${when} 터뜨릴 수 있어요 (폰 ${x.now.gain}개 가치 이득)` : '지금은 둘 중 어느 쪽도 이득을 보며 잡을 길이 없어요. 더 약한 쪽을 먼저 노리세요');
+            }
+            for (const x of h.lazy) o.push(!x.n ? `상대 ${x.sq}의 ${P(x.t)}은 움직일 칸이 하나도 없어서, 길을 열지 못하면 그대로 사라져요` : !x.safe ? `상대 ${x.sq}의 ${P(x.t)}은 어디로 움직여도 잡히는 자리예요. 사라지거나 잡히거나 둘 중 하나예요` : `상대 ${x.sq}의 ${P(x.t)}은 안전하게 옮길 칸이 ${x.safe}곳이라, 상대가 한 수를 쓰게 만드는 효과예요`);
+            return o;
+        }
+        function rvHoldStat(name, list) {   // 무작위로 여러 번 써 본 결과: 실제로 이득이 생길 확률
+            if (!list || list.length < 6) return ''; const pct = f => Math.round(list.filter(f).length / list.length * 100), hv = pct(h => h.harvest >= 2), sv = pct(h => h.saved >= 1), o = [];
+            if (name === '덩굴' || name === '운명공동체') o.push(hv ? `약 ${hv}% 확률로 나이트 이상 가치를 노릴 길이 생겨요` : '곧바로 이득으로 이어지는 경우는 거의 없어요');
+            if (name === '덩굴' && sv >= 10) o.push(`약 ${sv}% 확률로 노려지던 내 기물이 안전해져요`);
+            if (name === '여신의 가호' || name === '빛의 수호') { o.push(sv ? `${sv >= 100 ? '' : `약 ${sv}% 확률로 `}공격받던 내 기물을 구해요` : '지금 구해야 할 기물은 없어요'); if (hv >= 5) o.push(`약 ${hv}% 확률로 되잡힐 걱정 없이 큰 기물을 잡을 수 있어요`); }
+            if (name === '운동 부족') { const dead = pct(h => h.lazy.some(x => !x.safe)); o.push(dead ? `약 ${dead}% 확률로 안전하게 옮길 칸이 없는 기물에 걸려요` : '대부분은 상대가 옮겨서 벗어날 수 있어요'); }
+            return o.join(' · ');
+        }
         function rvAugOption(aug, color, enemy, nextEnemy, before, budget, actual, sg) {
             sg = sg || 1;   // 1: 쓰는 쪽에게 가장 이로운 자리 / -1: 법정 대리인으로 대신 고르는 쪽이 보는 '쓰는 쪽에게 가장 불리한' 자리
-            const tS = Date.now(), over = () => Date.now() - tS > budget, FD = 2; let best = null;   // FD: 선택지끼리 견주는 기본 탐색 깊이
+            const tS = Date.now(), over = () => Date.now() - tS > budget, FD = 3; let best = null, stat = null, holdTxt = '';   // FD: 선택지끼리 견주는 기본 탐색 깊이
             if (aug.name === '광기' && aug.target) {
                 const R = rvMadnessEval(aug, color, enemy, budget, actual, sg);
                 if (R) { const rep = rvAugRun(aug, color, enemy, null, { tg: R.tg, dest: R.rep }, 0, {}); best = { sc: R.mean, f: rep ? rep.f : before, target: R.tg, mad: R, forced: { tg: R.tg, dest: R.rep } }; }
@@ -12381,14 +12649,19 @@ const AA = atk && atk.pos, FO = finFoes(sq), AL = finMine(sq);
                     if (ar) best.act = { tg: actual.tg, sc: ar.sc };
                 }
             } else if (!best) {   // 무작위 요소가 있을 수 있는 증강은 여러 번 써 보고 평균 (결과가 정해진 증강은 한 번만)
-                const det = RV_AUG_DET.has(aug.name), rs = [];
-                for (let i = 0; i < (det ? 1 : 6) && !(over() && rs.length); i++) { const r = rvAugRun(aug, color, enemy, null, null, FD, {}); if (r) rs.push(r); }
+                const det = RV_AUG_DET.has(aug.name), rs = [], hb = RV_HOLD.has(aug.name) ? rvHoldBase() : null;
+                for (let i = 0; i < (det ? 1 : 32) && !(over() && rs.length >= 10); i++) {   /* v4.25: 무작위 증강은 10~32번 시험 */ const r = rvAugRun(aug, color, enemy, null, null, FD, hb ? { hold: hb } : {}); if (r) rs.push(r); }
+                if (hb) holdTxt = rvHoldStat(aug.name, rs.map(r => r.hold).filter(Boolean));
+                if (rs.length) {   // 얼마나 자주, 무엇이 사라지는가
+                    const gain = rs.map(r => r.f ? Math.max(0, r.f.mine - before.mine) : 0).filter(v => v > 0), lostF = rs.map(r => r.f ? Math.max(0, before.foe - r.f.foe) : 0), lostM = rs.map(r => r.f ? Math.max(0, before.mine - r.f.mine) : 0), hit = lostF.filter(v => v > 0), self = lostM.filter(v => v > 0);
+                    stat = { n: rs.length, det, hit: hit.length / rs.length, kill: rvMean(hit), self: self.length / rs.length, loss: rvMean(self), up: gain.length / rs.length, gain: rvMean(gain) };
+                }
                 if (rs.length) { const av = k => rs.reduce((x, r) => x + (r.f ? r.f[k] : before[k]), 0) / rs.length; best = { sc: rvMean(rs.map(r => Math.max(-4000, Math.min(4000, r.sc)))), mateLoss: rs.filter(r => r.sc <= -(BOT_MATE - 1000)).length / rs.length, f: { mat: av('mat'), mob: av('mob'), eChk: rs.some(r => r.f && r.f.eChk), mChk: rs.some(r => r.f && r.f.mChk), T: (rs[0].f && rs[0].f.T) || before.T, pw: av('pw') }, target: null }; }
             }
             if (!best) return null;
             if (!best.f) best.f = before;
             let rk = null; if (nextEnemy) { try { rk = botAugRiskAfterAug(aug, color, enemy, best.target, 250, best.forced ? () => rvForcedApply(best.forced, enemy) : null, aug.name === '법정 대리인'); } catch (e) { rk = null; } }   // 이어서 상대가 받을 증강의 기대 피해(음수일수록 위험)
-            const lt = rvAugLong(aug, color, enemy, best.target); return { name: aug.name, aug, sc: best.sc, f: best.f, rk, lt, bonus: (BOT_AUG_BONUS[aug.name] || 0) + lt.v, rand: (!aug.target && !RV_AUG_DET.has(aug.name)) || !!best.mad, det: RV_AUG_DET.has(aug.name), mateLoss: best.mateLoss || 0, target: best.target, forced: best.forced || null, mad: best.mad || null, act: best.act || null };
+            const lt = rvAugLong(aug, color, enemy, best.target); return { name: aug.name, aug, sc: best.sc, f: best.f, rk, lt, bonus: (BOT_AUG_BONUS[aug.name] || 0) + lt.v, holdTxt, rand: (!aug.target && !RV_AUG_DET.has(aug.name)) || !!best.mad, det: RV_AUG_DET.has(aug.name), stat, mateLoss: best.mateLoss || 0, target: best.target, forced: best.forced || null, mad: best.mad || null, act: best.act || null };
         }
         // v3.93: 판 평가에 안 잡히는 장기 효과(아기는 어떻게 태어나? 등)와 '어디에 쓰는가'를 말로 풀어 준다
         function rvProxySwing(color, enemy) {   // 법정 대리인: 상대가 증강을 직접 고를 때와 내가 대신 고를 때의 기대 판세 변화(내 기준, cp)
@@ -12530,7 +12803,8 @@ const AA = atk && atk.pos, FO = finFoes(sq), AL = finMine(sq);
             } catch (e) {}
             return null;
         }
-        function rvAugEval(f, i) {
+        function rvAugEval(f, i) { const r = rvAugEval0(f, i); if (r) rvJosaDeep(r, 0); return r; }
+        function rvAugEval0(f, i) {
             const prev = replayFrames[i - 1]; if (!prev || !prev.s || !f.offered || f.offered.length < 2 || !f.by) return null;
             const color = f.by, enemy = color === 'w' ? 'b' : 'w', via = (f.via && f.via !== f.by) ? f.via : null, sg = via ? -1 : 1, nx = replayFrames[i + 1], nextEnemy = !via && !!(nx && nx.kind === 'augment' && nx.by === enemy);   // via: 법정 대리인으로 이 증강을 대신 고른 쪽(= enemy)
             const snap = botSnapshot(), sv = { mc: moveCount, pa: pendingAugments, ao: activeAugmentOptions, ap: activeAugmentPlayerColor, si: selectedAugmentIdx }, hidden = mines;
@@ -12539,20 +12813,20 @@ const AA = atk && atk.pos, FO = finFoes(sq), AL = finMine(sq);
                 BOT.ana = true; BOT.mineOwner = color; BOT.seen = new Map();   // 분석 모드(유망주·덩굴 평가), 고르는 쪽이 아는 지뢰, 실전 기록과 무관한 반복 판정
                 deserializeGameState(prev.s, true); botSyncMines();
                 const before = rvAugFeat(color, enemy), base = botStaticValue(color), rows = [];
-                const tAll = Date.now(), TOTAL = 4200, offered = f.offered.map(nm => AUGMENT_POOL.find(a => a.name === nm)).filter(Boolean);
+                const tAll = Date.now(), TOTAL = 7000, offered = f.offered.map(nm => AUGMENT_POOL.find(a => a.name === nm)).filter(Boolean);
                 const wOf = a => a.name === '광기' ? 2.4 : (a.target ? 1.3 : 1); let wLeft = offered.reduce((s, a) => s + wOf(a), 0);
                 let t0f = null; try { t0f = rvAugTacFacts(color, enemy); } catch (e) {}
                 const actual = (f.name === '광기' && Array.isArray(f.t) && f.t.length >= 2) ? { tg: f.t[0], dest: f.t[1] } : (f.name === '수퍼 워너비' && Array.isArray(f.t) && f.t.length) ? { tg: f.t[0] } : (f.name === '차원 장벽' && Array.isArray(f.t) && typeof f.t[0] === 'string') ? { tg: f.t[0] } : (f.name === '지뢰 찾기' ? rvActualMine(prev, f, color) : (f.name === '동귀어진' && Array.isArray(f.t) && typeof f.t[0] === 'string') ? { tg: f.t[0] } : null);
                 for (const aug of offered) {
-                    const remain = Math.max(500, TOTAL - (Date.now() - tAll)), budget = Math.max(380, remain * wOf(aug) / Math.max(1, wLeft)); wLeft -= wOf(aug);
+                    const remain = Math.max(500, TOTAL - (Date.now() - tAll)), budget = Math.max(600, remain * wOf(aug) / Math.max(1, wLeft)); wLeft -= wOf(aug);
                     const r = rvAugOption(aug, color, enemy, nextEnemy, before, budget, aug.name === f.name ? actual : null, sg); if (r) rows.push(r);
                 }
                 const me = rows.find(r => r.name === f.name); if (!me || rows.length < 2) return null;
                 const cnt = B => { const o = { w: {}, b: {} }; B.forEach(row => row.forEach(p => { if (p && p.type !== 'wall' && o[p.color]) o[p.color][p.type] = (o[p.color][p.type] || 0) + 1; })); return o; };
                 let realized = null;   // 무작위 증강: 운이 모두 정해진 '실제 결과' 판을 직접 평가한다
                 if (me.rand && f.s) {
-                    const C0 = cnt(game.board()), sn2 = botSnapshot();
-                    try { deserializeGameState(f.s, true); botSyncMines(); realized = { sc: rvAugScore(color, enemy, 2), f: rvAugFeat(color, enemy), tac: rvAugTacFacts(color, enemy), tacC: via ? rvAugTacFacts(enemy, color) : null, C1: cnt(game.board()), C0 }; } catch (e) { realized = null; } finally { botRestore(sn2); }
+                    const C0 = cnt(game.board()), sn2 = botSnapshot(), hb = RV_HOLD.has(me.name) ? rvHoldBase() : null;
+                    try { deserializeGameState(f.s, true); botSyncMines(); realized = { sc: rvAugScore(color, enemy, 2), f: rvAugFeat(color, enemy), tac: rvAugTacFacts(color, enemy), tacC: via ? rvAugTacFacts(enemy, color) : null, C1: cnt(game.board()), C0 }; if (hb) { try { me.hold = rvHoldFacts(color, enemy, hb); } catch (e) {} } } catch (e) { realized = null; } finally { botRestore(sn2); }
                     if (realized) { me.expSc = me.mad ? me.mad.mean : me.sc; me.sc = realized.sc; if (realized.f) me.f = realized.f; me.realized = realized; }
                 }
                 if (via) {   // v3.94 법정 대리인으로 '대신 고른' 증강: 평가는 대신 고른 사람(enemy) 기준 — 쓰는 쪽(color)에게 가장 덜 이로운 증강과 자리가 정답이다
@@ -12649,7 +12923,7 @@ const AA = atk && atk.pos, FO = finFoes(sq), AL = finMine(sq);
                 const penalty = me.mad ? (me.mad.actGap || 0) : (me.act ? Math.max(0, me.sc - me.act.sc) : 0), meTotal = me.total - penalty;
                 const top = rows[0], diff = top.total - meTotal, gain = me.total - base;
                 const jp = (w, a, b) => hasBatchim(w) ? a : b, ro = w => { const k = hasBatchim(w); return (k === 0 || k === 8) ? '로' : '으로'; }, nm = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'), pn = t => RV_PN[t] || '기물';   // v3.92: esc는 이 범위에 정의돼 있지 않아 ReferenceError가 났다 → 로컬 이스케이프 함수
-                const rel = v => { const d = v - base; return (d >= 0 ? '+' : '−') + rvPawns(d); }, relR = (r, tot) => Math.abs(r.raw) >= BOT_MATE - 1000 ? (r.raw > 0 ? '체크메이트 승' : '체크메이트 패') : rel(tot);
+                const rel = v => { const d = v - base; return Math.abs(d) < 5 ? '±0' : (d >= 0 ? '+' : '−') + rvPawns(d); }, relR = (r, tot) => Math.abs(r.raw) >= BOT_MATE - 1000 ? (r.raw > 0 ? '체크메이트 승' : '체크메이트 패') : rel(tot);
                 // 직후 전술 사실(고른 증강·최선 증강): 결과가 정해진 증강, 광기·강제 이주(평균에 가까운 예), 수퍼 워너비만 읽는다
                 const needTac = row => {
                     if (row.tacDone) return row.tac; row.tacDone = true; row.tac = null;
@@ -12691,6 +12965,8 @@ const AA = atk && atk.pos, FO = finFoes(sq), AL = finMine(sq);
                 const whyAll = [];
                 if (top !== me) {
                     if (top.mad) whyAll.push(`평균 결과가 ${rel(top.mad.mean)}로 더 높아요 (최선 ${rel(top.mad.max)} · 최악 ${rel(top.mad.min)})`);
+                    { const a = rvStatTxt(top), b = rvStatTxt(me); if (a) whyAll.push(a + (b ? '' : ` — 반면 ${nm(me.name)}${jp(me.name, '은', '는')} 바로 파괴하는 효과가 없어요`)); }
+                    if (top.holdTxt) whyAll.push(top.holdTxt);
                     if (tacTop && tacTop.good.length) whyAll.push(tacTop.good[0]);
                     if (top.lt && top.lt.v - (me.lt ? me.lt.v : 0) >= 80) whyAll.push(top.lt.t);
                     else if (top.lt && top.lt.show && top.lt.t && !(me.lt && me.lt.show)) whyAll.push(top.lt.t);
@@ -12699,7 +12975,7 @@ const AA = atk && atk.pos, FO = finFoes(sq), AL = finMine(sq);
                     if (top.f.pw - me.f.pw >= 1) whyAll.push(`폰을 ${Math.round(top.f.pw - me.f.pw)}개 덜 잃어서 지금의 폰 배치를 지켜요`);
                 }
                 gaps.slice(0, 2).forEach(g => whyAll.push(g.t));
-                if (!whyAll.length) whyAll.push(`2수 앞까지 계산한 판세가 폰 ${rvPawns(diff)}개 가치만큼 더 높아요`);
+                if (!whyAll.length) whyAll.push(`3수 앞까지 계산한 판세가 폰 ${rvPawns(diff)}개 가치만큼 더 높아요`);
                 const why3 = whyAll.slice(0, 4), topWhy = why3[0];
 
                 // 대상 고르기 설명 (광기·수퍼 워너비)
@@ -12727,7 +13003,8 @@ const AA = atk && atk.pos, FO = finFoes(sq), AL = finMine(sq);
                     return t;
                 };
                 // 선택: 이 증강(과 대상)을 고른 근거 → 결과: 실제로 일어난 일
-                const pick = []; if (me.mad) { const t = madLine(me); if (t) pick.push(t); } st.forEach(x => pick.push(x));
+                const holdNow = rvHoldText(me.hold);
+                const pick = []; if (me.mad) { const t = madLine(me); if (t) pick.push(t); } { const t = rvStatTxt(me) || me.holdTxt; if (t) pick.push(t); } (holdNow.length ? st.filter(x => !/기동력|배치 변화/.test(x)) : st).forEach(x => pick.push(x));
                 if (me.mateLoss >= 0.15) pick.push(`무작위 결과 중 약 ${Math.round(me.mateLoss * 100)}%에서 상대가 곧바로 체크메이트를 낼 수 있는 위험이 있었어요`);
                 lines.push(`<b>고른 증강: ${actName(me)}</b>` + (pick.length ? li(pick.slice(0, 4)) : '눈에 띄는 즉시 효과는 작아요'));
                 const res = [];
@@ -12739,11 +13016,12 @@ const AA = atk && atk.pos, FO = finFoes(sq), AL = finMine(sq);
                     const el = lostTxt(enemy), ml = lostTxt(color);
                     if (el) res.push(`상대 기물이 사라졌어요: ${el}`);
                     if (ml) res.push(`내 기물이 사라졌어요: ${ml}`);
-                    if (!el && !ml && !me.mad) res.push('이번에는 사라진 기물이 없어요');
+                    if (!el && !ml && !me.mad && me.stat && (me.stat.hit || me.stat.self)) res.push('이번에는 빗나가서 사라진 기물이 없어요');
                     try { const ta = rvAugTacText(RZ.tac, t0f, color, enemy); ta.good.concat(ta.bad).slice(0, 2).forEach(x => res.push(x)); if (RZ.sc <= -(BOT_MATE - 1000) && !ta.bad.some(x => /메이트/.test(x))) res.push('이 결과 뒤 상대가 체크메이트를 낼 수 있어요'); } catch (e) {}
                     const lk = cl(RZ.sc) - cl(me.expSc);
                     res.push(lk >= 80 ? `기대한 평균(${rel(cl(me.expSc))})보다 폰 ${rvPawns(lk)}개 좋은 결과 (운이 따랐어요)` : lk <= -80 ? `기대한 평균(${rel(cl(me.expSc))})보다 폰 ${rvPawns(Math.abs(lk))}개 나쁜 결과 (운이 아쉬웠어요)` : `기대한 평균(${rel(cl(me.expSc))})과 비슷한 결과`);
                 } else if (!me.mad && tacMe) tacMe.good.concat(tacMe.bad).slice(0, 3).forEach(x => res.push(x));
+                if (holdNow.length) res.unshift(...holdNow.slice(0, 5));
                 if (me.rand && !me.realized) res.push('실제 결과 기록이 없어 평균 기준으로 평가했어요');
                 if (res.length) lines.push('<b>결과</b>' + li(res));
                 {   // 대상 선택: 결론 한 줄 + 근거(더 나았던 자리의 이유 · 고른 자리와의 차이)
@@ -12764,10 +13042,11 @@ const AA = atk && atk.pos, FO = finFoes(sq), AL = finMine(sq);
                         lines.push(`<b>대상 선택</b>${R.actGap >= 40 && tNote ? `<div>${tNote}</div>` : '<div>대상도 가장 좋은 쪽으로 골랐어요</div>'}${lst(items)}`);
                     }
                 }
-                if (c !== 'best') lines.push(`<b>더 좋았던 선택: ${actName(top)}</b>${li(why3)}<small>2수 앞까지 계산한 판세 ${relR(top, top.total)} (고른 증강 ${me.realized ? '실제 결과 ' : ''}${relR(me, meTotal)})</small>`);
+                if (c !== 'best') lines.push(`<b>더 좋았던 선택: ${actName(top)}</b>${li(why3)}<small>3수 앞까지 계산한 판세 ${relR(top, top.total)} (고른 증강 ${me.realized ? '실제 결과 ' : ''}${relR(me, meTotal)})</small>`);
                 {   // 배울 점: 증강 고르기에 쓸 수 있는 습관 한 줄
-                    const tk = c === 'miss' ? 'm' : (pawnLoss >= 1 && c !== 'best' && c !== 'good') ? 'p' : (tNote ? 't' : (c === 'best' || c === 'good') ? 'g' : base >= 300 ? 'a' : base <= -300 ? 'b' : 'd');
+                    const tk = c === 'miss' ? 'm' : (c !== 'best' && c !== 'good' && top.stat && top.stat.hit >= 0.5 && !(me.stat && me.stat.hit)) ? 'x' : (pawnLoss >= 1 && c !== 'best' && c !== 'good') ? 'p' : (tNote ? 't' : (c === 'best' || c === 'good') ? 'g' : base >= 300 ? 'a' : base <= -300 ? 'b' : 'd');
                     const TIP = {
+                        x: '파괴 증강은 \"맞을 확률 × 맞는 기물의 값어치\"로 견주세요. 상대의 큰 기물이 사정권에 많을수록 지금 바로 쓰는 값이 커요.',
                         m: V('at_m', '증강 선택지를 볼 때 먼저 \"곧바로 체크메이트가 되는 증강이 있나?\"를 확인하세요. 있다면 그게 정답이에요.', '이길 수 있는 증강이 선택지에 있으면 다른 장점은 볼 필요가 없어요. 메이트 가능성부터 훑으세요.'),
                         p: V('at_p', '폰을 잃는 증강은 기물 점수만 보지 말고 지금 폰 구조와 킹 앞 방패가 얼마나 좋은지 함께 보세요. 잘 짜인 폰일수록 잃는 값이 커요.', '폰은 점수보다 위치가 중요해요. 킹을 가려 주거나 통과폰이 된 폰을 바치는 증강은 숫자보다 훨씬 비싸요.'),
                         t: V('at_t', '위치를 정하는 증강은 \"어느 말이 거기로 움직이기 쉬운가\"를 먼저 생각하세요. 상대의 다음 수가 가장 몰릴 길목이 좋은 자리예요.', '지뢰·장벽 같은 증강은 상대의 다음 한두 수를 예상해서 놓을 때 가치가 커져요.'),
@@ -12778,7 +13057,7 @@ const AA = atk && atk.pos, FO = finFoes(sq), AL = finMine(sq);
                     };
                     if (c === 'miss' || c === 'inaccuracy' || c === 'mistake') lines.push('<b>배울 점</b> ' + TIP[tk]);
                 }
-                lines.push('<b>선택지 순위</b>' + rows.map((r, k) => { const t = r === me ? tgMe : tgOf(r); return `<div class="rv-rk${r === me ? ' me' : ''}">${k + 1}위 ${nm(r.name)}${t ? ' · ' + t.short : ''}${r.rand ? '*' : ''} <i>${relR(r, r.total)}</i>${r === me ? ' ← 선택' : ''}</div>`; }).join('') + (rows.some(r => r.rand) ? ' <small>(*는 무작위 결과의 평균)</small>' : ''));
+                lines.push('<b>선택지 순위</b>' + rows.map((r, k) => { const t = r === me ? tgMe : tgOf(r); const why = rvStatTxt(r) || r.holdTxt || (r.lt && r.lt.t && r.lt.show ? r.lt.t.split(/(?<=요)\. /)[0] : '') || (r.lt && r.lt.t && r.lt.v >= 100 ? r.lt.t.split(/(?<=요)\. /)[0] : ''); return `<div class="rv-rk${r === me ? ' me' : ''}">${k + 1}위 ${nm(r.name)}${t ? ' · ' + t.short : ''}${r.rand ? '*' : ''} <i>${relR(r, r.total)}</i>${r === me ? ' ← 선택' : ''}${why ? `<small style="display:block;opacity:.72">${why}</small>` : ''}</div>`; }).join('') + (rows.some(r => r.rand) ? ' <small>(*는 무작위 결과의 평균)</small>' : ''));
                 return { c, head, lines };
             } finally { BOT.ana = svBot.ana; BOT.mineOwner = svBot.owner; BOT.seen = svBot.seen; botRestore(snap); moveCount = sv.mc; pendingAugments = sv.pa; activeAugmentOptions = sv.ao; activeAugmentPlayerColor = sv.ap; selectedAugmentIdx = sv.si; mines = hidden; }
         }
@@ -13589,7 +13868,9 @@ const AA = atk && atk.pos, FO = finFoes(sq), AL = finMine(sq);
             const why = document.getElementById('rp-sug-why'), whyOn = !!why && getComputedStyle(why).display !== 'none' && why.offsetHeight > 0, whyH = whyOn ? why.offsetHeight : 0;
             const inFrame = frame.offsetHeight - cont.offsetHeight - whyH;   // 틀 안에서 판·설명 패널을 뺀 나머지 높이(헤더, 줄, 채팅, 간격, 패딩)
             const avail = Math.floor(window.innerHeight - others - pad - inFrame - 8);   // 판 + 설명 패널에 쓸 수 있는 높이
-            const WMIN = 84, WMAX = 240; let boardH = Math.max(248, Math.min(398, avail)), whyBudget = 0;   // 틀 너비 = 판 + 좌우 패딩/테두리 22px
+            const WMIN = 84, WMAX = 240; // 세로 연습 모드는 도구가 길어도 판(과 판 너비를 따르는 틀)을 300px 안팎 아래로 줄이지 않는다. 넘치는 만큼은 화면을 내려 본다
+            const floor = (cl.contains('practice-mode') && !cl.contains('puzzle-mode') && !cl.contains('replay-mode') && window.innerHeight > window.innerWidth) ? Math.max(248, Math.min(300, window.innerWidth - 48)) : 248;
+            let boardH = Math.max(floor, Math.min(398, avail)), whyBudget = 0;   // 틀 너비 = 판 + 좌우 패딩/테두리 22px
             if (whyOn) { boardH = Math.max(248, Math.min(398, avail - WMIN)); whyBudget = Math.max(64, Math.min(WMAX, avail - boardH)); }
             const size = boardH + 22;
             if (whyOn && why.dataset.budget !== String(whyBudget)) { why.dataset.budget = String(whyBudget); document.documentElement.style.setProperty('--why-h', whyBudget + 'px'); }
@@ -15226,6 +15507,45 @@ const AA = atk && atk.pos, FO = finFoes(sq), AL = finMine(sq);
         // v3.81: 수퍼 워너비(유망주) 폰의 값어치 — 남은 수가 적을수록 퀸에 가깝다 (폰 값 위에 더해진다). 분석 전용.
         const botProspectBonus = n => Math.round((BOT_VAL.q - BOT_VAL.p) * (n <= 1 ? 0.9 : n === 2 ? 0.75 : n <= 4 ? 0.55 : n <= 6 ? 0.4 : 0.28));   // 전진한 칸 수(0~7)에 따른 통과폰 보너스
 
+        // v4.25: 분석 전용 위치 평가 (백 기준) — 기동력, 킹 주변을 노리는 기물, 캐슬링 못 하고 중앙에 남은 킹, 제 d·e폰을 막는 기물
+        const BOT_DY = [1, 1, -1, -1, 1, -1, 0, 0, 1, 2, -1, -2, 1, 2, -1, -2], BOT_DX = [1, -1, 1, -1, 0, 0, 1, -1, 2, 1, 2, 1, -2, -1, -2, -1];   // 대각 4 · 직선 4 · 나이트 8
+        function botAnaExtra(S, phase, wk, bk) {
+            const B = S._board, o = { mob: 0, ksafe: 0, block: 0 }; let hw = 0, hb = 0, ww = 0, wb = 0;
+            for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+                const p = B[r][c]; if (!p) continue; const t = p.type; let i0, i1, slide = true, base, k;
+                if (t === 'n') { i0 = 8; i1 = 16; slide = false; base = 4; k = 4; } else if (t === 'b') { i0 = 0; i1 = 4; base = 6; k = 4; } else if (t === 'r') { i0 = 4; i1 = 8; base = 6; k = 2; } else if (t === 'q') { i0 = 0; i1 = 8; base = 10; k = 1; } else continue;
+                const col = p.color, w = col === 'w', ek = w ? bk : wk; let m = 0, zone = false;
+                if (!(rootedPieces[p.uid] > 1)) for (let i = i0; i < i1; i++) {
+                    const dy = BOT_DY[i], dx = BOT_DX[i]; let y = r + dy, x = c + dx;
+                    while (y >= 0 && y < 8 && x >= 0 && x < 8) {
+                        const q = B[y][x];
+                        if (q && q.type === 'wall') break;
+                        if (!zone && ek && y - ek.r <= 1 && ek.r - y <= 1 && x - ek.c <= 1 && ek.c - x <= 1) zone = true;
+                        if (!q || q.color !== col) {   // 상대 폰이 지키는 칸은 실제로 갈 수 있는 칸으로 치지 않는다
+                            const g = w ? y - 1 : y + 1; let guarded = false;
+                            if (g >= 0 && g < 8) { const row = B[g], a = x > 0 ? row[x - 1] : null, z = x < 7 ? row[x + 1] : null; guarded = !!((a && a.type === 'p' && a.color !== col) || (z && z.type === 'p' && z.color !== col)); }
+                            if (!guarded) m++;
+                        }
+                        if (q || !slide) break; y += dy; x += dx;
+                    }
+                }
+                o.mob += w ? k * (m - base) : -k * (m - base);
+                if (zone) { const v = t === 'q' ? 5 : t === 'r' ? 3 : 2; if (w) { hw++; ww += v; } else { hb++; wb += v; } }
+            }
+            if (phase > 0.3) { if (hw >= 2) o.ksafe += Math.min(150, Math.round(ww * ww * 1.6)) * phase; if (hb >= 2) o.ksafe -= Math.min(150, Math.round(wb * wb * 1.6)) * phase; }
+            if (phase > 0.55) for (let sg = 1; sg >= -1; sg -= 2) {
+                const k = sg === 1 ? wk : bk, home = sg === 1 ? 7 : 0; if (!k) continue; const cs = S.castling[sg === 1 ? 'w' : 'b'];
+                if (k.r === home && (k.c === 6 || k.c === 2 || k.c === 1)) o.ksafe += sg * 22 * phase;
+                else if (!(cs && (cs.k || cs.q)) && k.c >= 2 && k.c <= 5) o.ksafe -= sg * 30 * phase;
+                else if (k.r === home && cs && (cs.k || cs.q)) o.ksafe += sg * 8 * phase;
+            }
+            if (phase > 0.7) for (let sg = 1; sg >= -1; sg -= 2) {
+                const col = sg === 1 ? 'w' : 'b', pr = sg === 1 ? 6 : 1, fr = sg === 1 ? 5 : 2;
+                for (let c = 3; c <= 4; c++) { const p = B[pr][c], q = B[fr][c]; if (p && p.type === 'p' && p.color === col && q && q.color === col && q.type !== 'p') o.block -= sg * 28; }
+            }
+            return o;
+        }
+
         // 평가: 현재 둘 차례인 쪽 기준 점수 (센티폰)
         function botEvaluate(S) {
             const B = S._board; let mat = 0, npm = 0, wk = null, bk = null, wBish = 0, bBish = 0; const bq = { w: null, b: null };
@@ -15297,9 +15617,383 @@ const AA = atk && atk.pos, FO = finFoes(sq), AL = finMine(sq);
             // 아기는 어떻게 태어나?: 축복받은 킹과 퀸이 붙어 있으면 2수마다 폰이 생기므로, 남은 수가 있는 동안 붙여 둔다
             for (const c of ['w', 'b']) { const be = babyEffect[c], k = c === 'w' ? wk : bk, q = bq[c]; if (!be || !(be.remaining > 0) || !k || !q) continue;
                 const d = Math.max(Math.abs(k.r - q.r), Math.abs(k.c - q.c)), v = (d <= 1 ? 120 : d === 2 ? 45 : d === 3 ? 15 : 0) * Math.min(1, be.remaining / 4); score += c === 'w' ? v : -v; }
+            if (BOT.ana) { const x = botAnaExtra(S, phase, wk, bk); score += Math.round(x.mob + x.ksafe + x.block) + (S._turn === 'w' ? 10 : -10); }
             if (BOT.noise) score += (Math.random() - 0.5) * 2 * BOT.noise;   // 중급: 평가에 약간의 오차를 섞어 가끔 차선을 고른다
             return S._turn === 'w' ? score : -score;
         }
+
+        // ==========================================
+        // v4.26: 분석용 고속 탐색기 — 증강 효과(덩굴·무적·벽·지뢰·독·풍선 …)가 판에 남아 있지 않은 보통 국면 전용.
+        // 규칙은 CustomChess와 같고(승급은 퀸), 평가는 botEvaluate(분석 모드)와 점수가 완전히 같다. 조건이 안 맞으면 기존 탐색기를 쓴다.
+        // ==========================================
+        const botFast = (() => {
+            // 판: 0x88. 기물 코드 1 폰 2 나이트 3 비숍 4 룩 5 퀸 6 킹, 흑은 +8
+            const MAXPLY = 96, TTBITS = 19, TTSIZE = 1 << TTBITS;
+            const bd = new Int8Array(128), VAL = [0, 100, 320, 335, 500, 950, 0], TYPE = ' pnbrqk';
+            const KN = [-33, -31, -18, -14, 14, 18, 31, 33], DG = [-17, -15, 15, 17], ST = [-16, -1, 1, 16], ALL = [-17, -15, 15, 17, -16, -1, 1, 16];
+            let side = 0, castle = 0, ep = -1, hl = 0, hh = 0, sp = 0; const king = [0, 0];
+            const uCap = new Int8Array(256), uPiece = new Int8Array(256), uCastle = new Int8Array(256), uEp = new Int16Array(256), uHl = new Int32Array(256), uHh = new Int32Array(256), pathL = new Int32Array(256), pathH = new Int32Array(256);
+            const mv = new Int32Array(MAXPLY * 256), sc = new Int32Array(MAXPLY * 256), killer1 = new Int32Array(MAXPLY), killer2 = new Int32Array(MAXPLY), hist = new Int32Array(16384);
+            let Z = null, ttL = null, ttH, ttScore, ttMove, ttInfo, PST = null;
+            function init() {
+                if (Z) return;
+                let x = 0x1B873593; const nx = () => { x ^= x << 13; x ^= x >>> 17; x ^= x << 5; return x | 0; };
+                Z = new Int32Array((16 * 128 + 16 + 128 + 1) * 2); for (let i = 0; i < Z.length; i++) Z[i] = nx();
+                ttL = new Int32Array(TTSIZE); ttH = new Int32Array(TTSIZE); ttScore = new Int32Array(TTSIZE); ttMove = new Int32Array(TTSIZE); ttInfo = new Int16Array(TTSIZE);
+                PST = [null]; for (let t = 1; t <= 5; t++) PST.push(BOT_PST[TYPE[t]]);
+            }
+            const zp = (p, s) => (p * 128 + s) * 2, zc = c => (2048 + c) * 2, ze = s => (2064 + s) * 2, zs = (2064 + 128) * 2;
+
+            // ---- 지금 판이 고속 탐색을 쓸 수 있는 보통 국면인가
+            function ok(S) {
+                for (const o of [rootedPieces, invinciblePieces, prospects, pactPieces, sluggish, balloons, balloonUnder]) for (const k in o) return false;
+                if (fateLinks.length || activeWalls.length || activePoison.length || BOT.mineSet.size || S.pzStrict) return false;
+                if (reversedPawns.w > 0 || reversedPawns.b > 0) return false;
+                if ((babyEffect.w && babyEffect.w.remaining > 0) || (babyEffect.b && babyEffect.b.remaining > 0)) return false;
+                let wk = 0, bk = 0;
+                for (const row of S._board) for (const p of row) { if (!p) continue; if (p.type === 'wall') return false; if (p.type === 'k') { if (p.color === 'w') wk++; else bk++; } }
+                return wk === 1 && bk === 1;
+            }
+            function load(S) {
+                init(); bd.fill(0); hl = 0; hh = 0; sp = 0;
+                for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+                    const p = S._board[r][c]; if (!p) continue; const s = r * 16 + c, code = TYPE.indexOf(p.type) + (p.color === 'w' ? 0 : 8);
+                    bd[s] = code; if (p.type === 'k') king[p.color === 'w' ? 0 : 1] = s; const z = zp(code, s); hl ^= Z[z]; hh ^= Z[z + 1];
+                }
+                side = S._turn === 'w' ? 0 : 1; if (side) { hl ^= Z[zs]; hh ^= Z[zs + 1]; }
+                castle = 0;
+                for (const [col, bit] of [['w', 1], ['b', 4]]) { const cs = S.castling[col]; if (cs.k) castle |= bit; if (cs.q) castle |= bit << 1; }
+                hl ^= Z[zc(castle)]; hh ^= Z[zc(castle) + 1];
+                ep = S.ep_square ? (8 - +S.ep_square[1]) * 16 + (S.ep_square.charCodeAt(0) - 97) : -1;
+                if (ep >= 0) { hl ^= Z[ze(ep)]; hh ^= Z[ze(ep) + 1]; }
+            }
+
+            function attacked(s, by) {
+                const o = by ? 8 : 0, pawn = 1 + o;
+                if (by === 0) { if ((!((s + 15) & 0x88) && bd[s + 15] === pawn) || (!((s + 17) & 0x88) && bd[s + 17] === pawn)) return true; }
+                else { if ((!((s - 15) & 0x88) && bd[s - 15] === pawn) || (!((s - 17) & 0x88) && bd[s - 17] === pawn)) return true; }
+                for (let i = 0; i < 8; i++) { const t = s + KN[i]; if (!(t & 0x88) && bd[t] === 2 + o) return true; }
+                for (let i = 0; i < 8; i++) {
+                    const d = ALL[i]; let t = s + d; if (t & 0x88) continue;
+                    if (bd[t] === 6 + o) return true;
+                    while (!(t & 0x88)) { const p = bd[t]; if (p) { if (p === 5 + o || p === (i < 4 ? 3 : 4) + o) return true; break; } t += d; }
+                }
+                return false;
+            }
+
+            // 수: from | to<<7 | flag<<14 (1 앙파상 2 킹사이드 4 퀸사이드 8 두 칸 16 승급)
+            function gen(ply, capsOnly) {
+                let n = ply * 256; const us = side, o = us ? 8 : 0;
+                for (let s = 0; s < 120; s++) {
+                    if (s & 0x88) { s += 7; continue; }
+                    const p = bd[s]; if (!p || (p >> 3) !== us) continue; const t = p & 7;
+                    if (t === 1) {
+                        const d = us ? 16 : -16, last = us ? 7 : 0, promoNext = ((s + d) >> 4) === last;
+                        for (let k = -1; k <= 1; k += 2) { const to = s + d + k; if (to & 0x88) continue; const q = bd[to];
+                            if (q) { if ((q >> 3) !== us) mv[n++] = s | to << 7 | (promoNext ? 16 << 14 : 0); }
+                            else if (to === ep) mv[n++] = s | to << 7 | 1 << 14; }
+                        const f = s + d; if (!(f & 0x88) && !bd[f]) {
+                            if (promoNext) mv[n++] = s | f << 7 | 16 << 14;
+                            else if (!capsOnly) { mv[n++] = s | f << 7; if ((s >> 4) === (us ? 1 : 6) && !bd[f + d]) mv[n++] = s | (f + d) << 7 | 8 << 14; }
+                        }
+                    } else if (t === 2 || t === 6) {
+                        const D = t === 2 ? KN : ALL;
+                        for (let i = 0; i < 8; i++) { const to = s + D[i]; if (to & 0x88) continue; const q = bd[to]; if (q ? (q >> 3) !== us : !capsOnly) mv[n++] = s | to << 7; }
+                        if (t === 6 && !capsOnly) {
+                            const home = us ? 0x04 : 0x74, bits = us ? castle >> 2 : castle;
+                            if (s === home && (bits & 3) && !attacked(s, us ^ 1)) {
+                                if ((bits & 1) && !bd[s + 1] && !bd[s + 2] && bd[s + 3] === 4 + o && !attacked(s + 1, us ^ 1) && !attacked(s + 2, us ^ 1)) mv[n++] = s | (s + 2) << 7 | 2 << 14;
+                                if ((bits & 2) && !bd[s - 1] && !bd[s - 2] && !bd[s - 3] && bd[s - 4] === 4 + o && !attacked(s - 1, us ^ 1) && !attacked(s - 2, us ^ 1)) mv[n++] = s | (s - 2) << 7 | 4 << 14;
+                            }
+                        }
+                    } else {
+                        const D = t === 3 ? DG : t === 4 ? ST : ALL;
+                        for (let i = 0; i < D.length; i++) { let to = s + D[i]; while (!(to & 0x88)) { const q = bd[to]; if (q) { if ((q >> 3) !== us) mv[n++] = s | to << 7; break; } if (!capsOnly) mv[n++] = s | to << 7; to += D[i]; } }
+                    }
+                }
+                return n - ply * 256;
+            }
+
+            function make(m) {
+                const f = m & 127, t = (m >> 7) & 127, fl = m >> 14, p = bd[f], us = side; let cap = bd[t];
+                uPiece[sp] = p; uCastle[sp] = castle; uEp[sp] = ep; uHl[sp] = hl; uHh[sp] = hh; pathL[sp] = hl; pathH[sp] = hh;
+                if (ep >= 0) { hl ^= Z[ze(ep)]; hh ^= Z[ze(ep) + 1]; }
+                if (fl & 1) { const es = us ? t - 16 : t + 16; cap = bd[es]; bd[es] = 0; const z = zp(cap, es); hl ^= Z[z]; hh ^= Z[z + 1]; }
+                else if (cap) { const z = zp(cap, t); hl ^= Z[z]; hh ^= Z[z + 1]; }
+                uCap[sp] = cap;
+                const np = (fl & 16) ? 5 + (us ? 8 : 0) : p;
+                bd[t] = np; bd[f] = 0;
+                let z = zp(p, f); hl ^= Z[z]; hh ^= Z[z + 1]; z = zp(np, t); hl ^= Z[z]; hh ^= Z[z + 1];
+                if (fl & 6) { const rf = (fl & 2) ? f + 3 : f - 4, rt = (fl & 2) ? f + 1 : f - 1, r = bd[rf]; bd[rt] = r; bd[rf] = 0; z = zp(r, rf); hl ^= Z[z]; hh ^= Z[z + 1]; z = zp(r, rt); hl ^= Z[z]; hh ^= Z[z + 1]; }
+                if ((p & 7) === 6) { king[us] = t; castle &= us ? 3 : 12; }
+                if ((p & 7) === 4) { if (f === 0x77) castle &= ~1; if (f === 0x70) castle &= ~2; if (f === 0x07) castle &= ~4; if (f === 0x00) castle &= ~8; }
+                if (castle !== uCastle[sp]) { z = zc(uCastle[sp]); hl ^= Z[z]; hh ^= Z[z + 1]; z = zc(castle); hl ^= Z[z]; hh ^= Z[z + 1]; }
+                ep = (fl & 8) ? (f + t) >> 1 : -1; if (ep >= 0) { hl ^= Z[ze(ep)]; hh ^= Z[ze(ep) + 1]; }
+                side ^= 1; hl ^= Z[zs]; hh ^= Z[zs + 1]; sp++;
+            }
+            function unmake(m) {
+                sp--; side ^= 1; const f = m & 127, t = (m >> 7) & 127, fl = m >> 14, us = side, p = uPiece[sp], cap = uCap[sp];
+                bd[f] = p; bd[t] = 0;
+                if (fl & 1) bd[us ? t - 16 : t + 16] = cap; else bd[t] = cap;
+                if (fl & 6) { const rf = (fl & 2) ? f + 3 : f - 4, rt = (fl & 2) ? f + 1 : f - 1; bd[rf] = bd[rt]; bd[rt] = 0; }
+                if ((p & 7) === 6) king[us] = f;
+                castle = uCastle[sp]; ep = uEp[sp]; hl = uHl[sp]; hh = uHh[sp];
+            }
+
+            // ---- 평가: botEvaluate(BOT.ana)와 같은 값 (둘 차례 기준)
+            const pf = new Int8Array(16), pawnSq = new Int16Array(32), rookSq = new Int16Array(24), slideSq = new Int16Array(48), mobDG = DG, mobST = ST, mobALL = ALL;
+            function evaluate() {
+                let mat = 0, npm = 0, pst = 0, wb = 0, bb = 0, np = 0, nr = 0, ns = 0, homeW = 0, homeB = 0; pf.fill(0);
+                for (let s = 0; s < 120; s++) {
+                    if (s & 0x88) { s += 7; continue; }
+                    const p = bd[s]; if (!p) continue; const t = p & 7; if (t === 6) continue;
+                    const black = p >> 3, r = s >> 4, c = s & 7, idx = (black ? 7 - r : r) * 8 + c;
+                    if (black) { mat -= VAL[t]; pst -= PST[t][idx]; } else { mat += VAL[t]; pst += PST[t][idx]; }
+                    if (t === 1) { pf[black * 8 + c]++; pawnSq[np++] = s; }
+                    else {
+                        npm += VAL[t]; slideSq[ns++] = s;
+                        if (t === 3) { if (black) bb++; else wb++; }
+                        if (t === 4) rookSq[nr++] = s;
+                        if ((t === 2 || t === 3) && r === (black ? 0 : 7)) { if (black) homeB++; else homeW++; }
+                    }
+                }
+                const phase = npm >= 6520 ? 1 : npm / 6520, eg = 1 - phase, wk = king[0], bk = king[1], wkr = wk >> 4, wkc = wk & 7, bkr = bk >> 4, bkc = bk & 7;
+                let score = mat + pst;
+                { const i = wkr * 8 + wkc; score += BOT_PST.kmg[i] * phase + BOT_PST.keg[i] * eg; }
+                { const i = (7 - bkr) * 8 + bkc; score -= BOT_PST.kmg[i] * phase + BOT_PST.keg[i] * eg; }
+                if (wb >= 2) score += 30; if (bb >= 2) score -= 30;
+                for (let i = 0; i < nr; i++) { const s = rookSq[i], black = bd[s] >> 3, c = s & 7; if (pf[black * 8 + c] === 0) { const v = pf[(black ^ 1) * 8 + c] === 0 ? 20 : 10; score += black ? -v : v; } }
+                for (let b = 0; b < 2; b++) { const sg = b ? -1 : 1, o = b * 8; for (let c = 0; c < 8; c++) { const n = pf[o + c]; if (n > 1) score -= sg * 12 * (n - 1); if (n > 0 && (c === 0 || pf[o + c - 1] === 0) && (c === 7 || pf[o + c + 1] === 0)) score -= sg * 12 * n; } }
+                for (let i = 0; i < np; i++) {
+                    const s = pawnSq[i], black = bd[s] >> 3, r = s >> 4, c = s & 7, foe = black ? 1 : 9, dir = black ? 1 : -1; let passed = true;
+                    for (let cc = c > 0 ? c - 1 : 0; cc <= (c < 7 ? c + 1 : 7) && passed; cc++) for (let rr = r + dir; rr >= 0 && rr < 8; rr += dir) if (bd[rr * 16 + cc] === foe) { passed = false; break; }
+                    if (!passed) continue;
+                    const sg = black ? -1 : 1;
+                    score += sg * Math.round(BOT_PASSED[black ? r : 7 - r] * (0.6 + 0.8 * eg));
+                    if (eg > 0.3) { const pr = black ? 7 : 0, ek = black ? wk : bk, ok2 = black ? bk : wk; score += sg * Math.round((Math.max(Math.abs((ek >> 4) - pr), Math.abs((ek & 7) - c)) - Math.max(Math.abs((ok2 >> 4) - pr), Math.abs((ok2 & 7) - c))) * 3 * eg); }
+                }
+                if (phase > 0.4) {
+                    if (wkr >= 6) { let sh = 0; for (let c = Math.max(0, wkc - 1); c <= Math.min(7, wkc + 1); c++) if (bd[(wkr - 1) * 16 + c] === 1) sh++; score += 9 * sh * phase; }
+                    if (bkr <= 1) { let sh = 0; for (let c = Math.max(0, bkc - 1); c <= Math.min(7, bkc + 1); c++) if (bd[(bkr + 1) * 16 + c] === 9) sh++; score -= 9 * sh * phase; }
+                }
+                if (phase > 0.75) {
+                    score -= 9 * homeW; score += 9 * homeB;
+                    if ((bd[0x73] & 7) !== 5 && homeW >= 2) score -= 18; if ((bd[0x03] & 7) !== 5 && homeB >= 2) score += 18;
+                }
+                if (eg > 0.35 && Math.abs(mat) >= 250) {
+                    const wins = mat > 0, lk = wins ? bk : wk, own = wins ? wk : bk, lr = lk >> 4, lc = lk & 7;
+                    const cd = Math.abs(lr - 3.5) + Math.abs(lc - 3.5), bonus = Math.round((cd * 12 + (14 - (Math.abs(lr - (own >> 4)) + Math.abs(lc - (own & 7)))) * 5) * eg);
+                    score += wins ? bonus : -bonus;
+                }
+                // 분석 항목 (botAnaExtra와 동일): 기동력 · 킹 주변 · 캐슬링 · 중앙 폰 길
+                let mob = 0, ks = 0, block = 0, hw = 0, hb = 0, ww = 0, wbk = 0;
+                for (let i = 0; i < ns; i++) {
+                    const s = slideSq[i], p = bd[s], t = p & 7, black = p >> 3, ek = black ? wk : bk, ekr = ek >> 4, ekc = ek & 7;
+                    const D = t === 2 ? KN : t === 3 ? mobDG : t === 4 ? mobST : mobALL, foePawn = black ? 1 : 9, g = black ? 16 : -16; let m = 0, zone = false;
+                    for (let k = 0; k < D.length; k++) {
+                        const d = D[k]; let to = s + d;
+                        while (!(to & 0x88)) {
+                            const q = bd[to];
+                            if (!zone) { const dr = (to >> 4) - ekr, dc = (to & 7) - ekc; if (dr <= 1 && dr >= -1 && dc <= 1 && dc >= -1) zone = true; }
+                            if (!q || (q >> 3) !== black) { const a = to + g - 1, z = to + g + 1; if (!((!(a & 0x88) && bd[a] === foePawn) || (!(z & 0x88) && bd[z] === foePawn))) m++; }
+                            if (q || t === 2) break; to += d;
+                        }
+                    }
+                    const v = t === 2 ? 4 * (m - 4) : t === 3 ? 4 * (m - 6) : t === 4 ? 2 * (m - 6) : (m - 10);
+                    mob += black ? -v : v;
+                    if (zone) { const w = t === 5 ? 5 : t === 4 ? 3 : 2; if (black) { hb++; wbk += w; } else { hw++; ww += w; } }
+                }
+                if (phase > 0.3) { if (hw >= 2) ks += Math.min(150, Math.round(ww * ww * 1.6)) * phase; if (hb >= 2) ks -= Math.min(150, Math.round(wbk * wbk * 1.6)) * phase; }
+                if (phase > 0.55) for (let b = 0; b < 2; b++) {
+                    const sg = b ? -1 : 1, k = king[b], kr = k >> 4, kc = k & 7, home = b ? 0 : 7, bits = b ? castle >> 2 : castle;
+                    if (kr === home && (kc === 6 || kc === 2 || kc === 1)) ks += sg * 22 * phase;
+                    else if (!(bits & 3) && kc >= 2 && kc <= 5) ks -= sg * 30 * phase;
+                    else if (kr === home && (bits & 3)) ks += sg * 8 * phase;
+                }
+                if (phase > 0.7) for (let b = 0; b < 2; b++) {
+                    const pr = b ? 1 : 6, fr = b ? 2 : 5, o = b * 8;
+                    for (let c = 3; c <= 4; c++) { const q = bd[fr * 16 + c]; if (bd[pr * 16 + c] === 1 + o && q && (q >> 3) === b && (q & 7) !== 1) block -= (b ? -1 : 1) * 28; }
+                }
+                score += Math.round(mob + ks + block) + (side === 0 ? 10 : -10);
+                return side === 0 ? score : -score;
+            }
+
+            // ---- 교환 계산(SEE): to 칸에서 서로 가장 싼 기물로 잡아 나갈 때의 손익
+            const seeGain = new Int32Array(40), seeOff = new Int16Array(40), seeCode = new Int8Array(40);
+            function leastAttacker(s, by) {
+                const o = by ? 8 : 0, g = by ? -16 : 16;
+                for (let k = -1; k <= 1; k += 2) { const a = s + g + k; if (!(a & 0x88) && bd[a] === 1 + o) return a; }
+                for (let i = 0; i < 8; i++) { const a = s + KN[i]; if (!(a & 0x88) && bd[a] === 2 + o) return a; }
+                let rook = -1, queen = -1, kg = -1;
+                for (let i = 0; i < 8; i++) {
+                    const d = ALL[i]; let a = s + d, first = true;
+                    while (!(a & 0x88)) { const p = bd[a]; if (p) { if (i < 4 && p === 3 + o) return a; if (i >= 4 && p === 4 + o) rook = a; if (p === 5 + o) queen = a; if (first && p === 6 + o) kg = a; break; } a += d; first = false; }
+                }
+                return rook >= 0 ? rook : queen >= 0 ? queen : kg;
+            }
+            function see(m) {
+                const f = m & 127, t = (m >> 7) & 127; if ((m >> 14) & 17) return 0;
+                const SV = [0, 100, 320, 335, 500, 950, 20000];
+                let n = 0, d = 0, onSq = bd[f], by = side ^ 1; seeGain[0] = SV[bd[t] & 7];
+                const victim = bd[t];
+                seeOff[n] = f; seeCode[n++] = bd[f]; bd[f] = 0;
+                while (n < 32) {
+                    const a = leastAttacker(t, by); if (a < 0) break;
+                    d++; seeGain[d] = SV[onSq & 7] - seeGain[d - 1];
+                    onSq = bd[a]; seeOff[n] = a; seeCode[n++] = bd[a]; bd[a] = 0; by ^= 1;
+                    if ((onSq & 7) === 6 && leastAttacker(t, by) >= 0) { d--; break; }
+                }
+                for (let i = 0; i < n; i++) bd[seeOff[i]] = seeCode[i];
+                bd[t] = victim;
+                while (d > 0) { seeGain[d - 1] = -Math.max(-seeGain[d - 1], seeGain[d]); d--; }
+                return seeGain[0];
+            }
+
+            function score(ply, n, tm) {
+                const base = ply * 256;
+                for (let i = base; i < base + n; i++) {
+                    const m = mv[i], f = m & 127, t = (m >> 7) & 127, fl = m >> 14, q = bd[t] || ((fl & 1) ? 1 : 0);
+                    let v;
+                    if (m === tm) v = 1e8;
+                    else if (q) { const gain = VAL[q & 7] * 10 - (bd[f] & 7) * 10; v = (VAL[q & 7] >= VAL[bd[f] & 7] || see(m) >= 0) ? 1e6 + gain : -1e6 + gain; }
+                    else if (fl & 16) v = 9e5;
+                    else if (m === killer1[ply]) v = 8e5;
+                    else if (m === killer2[ply]) v = 7.9e5;
+                    else v = hist[m & 16383];
+                    sc[i] = v;
+                }
+            }
+            function pick(i, end) {
+                let b = i; for (let j = i + 1; j < end; j++) if (sc[j] > sc[b]) b = j;
+                if (b !== i) { const m = mv[b], s = sc[b]; mv[b] = mv[i]; sc[b] = sc[i]; mv[i] = m; sc[i] = s; }
+                return mv[i];
+            }
+            const tick = () => { BOT.nodes++; if ((BOT.nodes & 2047) === 0 && Date.now() > BOT.deadline) BOT.abort = true; return BOT.abort; };
+
+            function quiesce(alpha, beta, ply, qd) {
+                if (tick()) return 0;
+                const inChk = attacked(king[side], side ^ 1); let best = -BOT_MATE + ply;
+                if (ply >= MAXPLY - 1) return evaluate();
+                if (!inChk) { const stand = evaluate(); if (stand >= beta || qd <= 0) return stand; if (stand > alpha) alpha = stand; best = stand; }
+                const n = gen(ply, !inChk), base = ply * 256; score(ply, n, 0); let legal = 0;
+                for (let i = base; i < base + n; i++) {
+                    const m = pick(i, base + n);
+                    if (!inChk && !((m >> 14) & 16)) { const q = bd[(m >> 7) & 127] & 7 || 1; if (best + VAL[q] + 200 < alpha) continue; if (sc[i] < 0) continue; }   // 델타 · 손해 교환 가지치기
+                    make(m); if (attacked(king[side ^ 1], side)) { unmake(m); continue; }
+                    legal++;
+                    const v = -quiesce(-beta, -alpha, ply + 1, inChk ? qd - 1 : qd - 1); unmake(m);
+                    if (BOT.abort) return 0;
+                    if (v > best) best = v; if (v > alpha) alpha = v; if (alpha >= beta) break;
+                }
+                if (inChk && !legal) return -BOT_MATE + ply;
+                return best;
+            }
+            function repeated() { for (let i = sp - 2; i >= 0; i -= 2) if (pathL[i] === hl && pathH[i] === hh) return true; return false; }
+            function hasPieces() { const o = side * 8; for (let s = 0; s < 120; s++) { if (s & 0x88) { s += 7; continue; } const p = bd[s]; if (p && (p >> 3) === side && p - o >= 2 && p - o <= 5) return true; } return false; }
+
+            function search(depth, alpha, beta, ply, canNull) {
+                if (tick()) return 0;
+                if (ply > 0 && sp >= 2 && repeated()) return 0;
+                const inChk = attacked(king[side], side ^ 1);
+                if (depth <= 0 && !inChk) return quiesce(alpha, beta, ply, 8);
+                if (ply >= MAXPLY - 1) return evaluate();
+                const idxT = hl & (TTSIZE - 1); let tm = 0;
+                if (ttL[idxT] === hl && ttH[idxT] === hh) {
+                    tm = ttMove[idxT]; const info = ttInfo[idxT], td = info >> 2, flag = info & 3;
+                    if (td >= depth && ply > 0) { let v = ttScore[idxT]; if (v > BOT_MATE - 1000) v -= ply; else if (v < -BOT_MATE + 1000) v += ply; if (flag === 0) return v; if (flag === 1 && v >= beta) return v; if (flag === 2 && v <= alpha) return v; }
+                }
+                const alpha0 = alpha, pvNode = beta - alpha > 1; let fut = false;
+                if (ply > 0 && !inChk && !pvNode && beta < BOT_MATE - 1000 && alpha > -BOT_MATE + 1000) {
+                    const se = evaluate();
+                    if (depth <= 3 && se - 120 * depth >= beta) return se - 120 * depth;
+                    if (canNull && depth >= 3 && se >= beta && hasPieces()) {
+                        const R = depth >= 7 ? 3 : 2, saveEp = ep, sl = hl, sh = hh;
+                        uHl[sp] = hl; uHh[sp] = hh; pathL[sp] = hl; pathH[sp] = hh; if (ep >= 0) { hl ^= Z[ze(ep)]; hh ^= Z[ze(ep) + 1]; } ep = -1; side ^= 1; hl ^= Z[zs]; hh ^= Z[zs + 1]; sp++;
+                        const v = -search(depth - 1 - R, -beta, -beta + 1, ply + 1, false);
+                        sp--; side ^= 1; ep = saveEp; hl = sl; hh = sh;
+                        if (BOT.abort) return 0;
+                        if (v >= beta) return v >= BOT_MATE - 1000 ? beta : v;
+                    }
+                    fut = depth <= 2 && se + 140 * depth + 80 <= alpha;
+                }
+                const n = gen(ply, false), base = ply * 256; score(ply, n, tm);
+                let best = -BOT_MATE - 1, bestMove = 0, legal = 0;
+                for (let i = base; i < base + n; i++) {
+                    const m = pick(i, base + n), msc = sc[i], noisy = bd[(m >> 7) & 127] !== 0 || ((m >> 14) & 17) !== 0;
+                    make(m); if (attacked(king[side ^ 1], side)) { unmake(m); continue; }
+                    const check = attacked(king[side], side ^ 1);
+                    if (fut && legal > 0 && !noisy && !check) { unmake(m); legal++; continue; }
+                    const ext = check && ply < 32 ? 1 : 0, quiet = !noisy && !inChk && !check; let v;
+                    if (legal === 0) v = -search(depth - 1 + ext, -beta, -alpha, ply + 1, true);
+                    else {
+                        let r = 0;
+                        if (depth >= 3 && legal >= 3 && (quiet || msc < 0)) {   // 늦은 수 줄이기
+                            r = 1 + (legal >= 6 ? 1 : 0) + (legal >= 14 ? 1 : 0) + (depth >= 7 ? 1 : 0); if (msc >= 7.9e5) r--; if (pvNode) r--; if (check) r = 0; r = Math.max(0, Math.min(r, depth - 2));
+                        }
+                        v = -search(depth - 1 + ext - r, -alpha - 1, -alpha, ply + 1, true);
+                        if (r && v > alpha && !BOT.abort) v = -search(depth - 1 + ext, -alpha - 1, -alpha, ply + 1, true);
+                        if (v > alpha && v < beta && !BOT.abort) v = -search(depth - 1 + ext, -beta, -alpha, ply + 1, true);
+                    }
+                    unmake(m); legal++;
+                    if (BOT.abort) return 0;
+                    if (v > best) { best = v; bestMove = m; }
+                    if (v > alpha) alpha = v;
+                    if (alpha >= beta) {
+                        if (!noisy) { if (killer1[ply] !== m) { killer2[ply] = killer1[ply]; killer1[ply] = m; } hist[m & 16383] += depth * depth; if (hist[m & 16383] > 5e5) for (let k = 0; k < 16384; k++) hist[k] >>= 1; }
+                        break;
+                    }
+                }
+                if (!legal) return inChk ? -BOT_MATE + ply : 0;
+                let store = best; if (store > BOT_MATE - 1000) store += ply; else if (store < -BOT_MATE + 1000) store -= ply;
+                ttL[idxT] = hl; ttH[idxT] = hh; ttScore[idxT] = store; ttMove[idxT] = bestMove; ttInfo[idxT] = (Math.max(0, Math.min(depth, 8000)) << 2) | (best <= alpha0 ? 2 : (best >= beta ? 1 : 0));
+                return best;
+            }
+
+            // botFindMoveRaw의 반복 심화와 같은 규약: root = CustomChess 수 목록, 돌려주는 것도 그 객체
+            function run(S, root, opts) {
+                load(S);
+                if (!opts.keepTT) ttInfo.fill(0), ttL.fill(0), ttH.fill(0);
+                killer1.fill(0); killer2.fill(0); hist.fill(0);
+                const code = new Map(), drawn = new Set(), sqOf = a => (8 - +a[1]) * 16 + (a.charCodeAt(0) - 97);
+                const n = gen(0, false), list = [];
+                for (let i = 0; i < n; i++) list.push(mv[i]);
+                for (const m of root) { const f = sqOf(m.from), t = sqOf(m.to), x = list.find(c => (c & 127) === f && ((c >> 7) & 127) === t); if (x === undefined) return null; code.set(m, x); }   // 규칙이 어긋나면 기존 탐색기로
+                if (BOT.seen.size) for (const m of root) { const u = botMake(S, m); if ((BOT.seen.get(botHash(S)) || 0) > 0) drawn.add(m); botUnmake(S, u); }
+                const t0 = Date.now(); let order = root.slice();
+                const rank = m => { const x = code.get(m), q = bd[(x >> 7) & 127]; return q ? 1000 + VAL[q & 7] - (bd[x & 127] & 7) : 0; }; order.sort((a, b) => rank(b) - rank(a));
+                let bestMove = order[0], bestScore = -BOT_MATE, scores = null, done = 0;
+                for (let depth = 1; depth <= opts.maxDepth; depth++) {
+                    let iterBest = null, iterScore = -BOT_MATE - 1, alpha = -BOT_MATE - 1; const iter = new Map();
+                    for (let i = 0; i < order.length; i++) {
+                        const m = order[i], x = code.get(m); let v;
+                        if (drawn.has(m)) v = 0;
+                        else {
+                            make(x); const ext = attacked(king[side], side ^ 1) ? 1 : 0, d = depth - 1 + ext;
+                            if (opts.spread || opts.exact) v = -search(d, -BOT_MATE - 1, BOT_MATE + 1, 1, true);
+                            else if (i === 0) v = -search(d, -BOT_MATE - 1, -alpha, 1, true);
+                            else { v = -search(d, -alpha - 1, -alpha, 1, true); if (v > alpha && !BOT.abort) v = -search(d, -BOT_MATE - 1, -alpha, 1, true); }
+                            unmake(x);
+                        }
+                        if (BOT.abort) break;
+                        iter.set(m, v); if (v > iterScore) { iterScore = v; iterBest = m; } if (v > alpha) alpha = v;
+                    }
+                    if (BOT.abort) { if (iterBest && done > 0 && iterScore > bestScore) { bestMove = iterBest; bestScore = iterScore; } break; }
+                    bestMove = iterBest; bestScore = iterScore; scores = iter; done = depth;
+                    order.sort((a, b) => (b === iterBest) - (a === iterBest) || (iter.get(b) ?? -1e9) - (iter.get(a) ?? -1e9));
+                    if (Math.abs(bestScore) > BOT_MATE - 200 || Date.now() - t0 > opts.timeMs * (opts.stopFrac || 0.5)) break;
+                }
+                if (opts.spread && scores) { const pool = [...scores.entries()].filter(([, v]) => v >= bestScore - opts.spread).map(([m]) => m); if (pool.length) bestMove = pool[Math.floor(Math.random() * pool.length)]; }
+                bestMove.__depth = done; bestMove.__nodes = BOT.nodes; bestMove.__score = bestScore; bestMove.__scores = scores; bestMove.__fast = true;
+                return bestMove;
+            }
+            // 검증용: 지금 판의 합법 수와 평가값
+            function probe(S) {
+                load(S); const n = gen(0, false), out = [], nm = s => 'abcdefgh'[s & 7] + (8 - (s >> 4));
+                for (let i = 0; i < n; i++) { const m = mv[i]; make(m); if (!attacked(king[side ^ 1], side)) out.push(nm(m & 127) + nm((m >> 7) & 127)); unmake(m); }
+                return { moves: out.sort(), eval: evaluate() };
+            }
+            return { ok, run, probe };
+        })();
 
         // 지그조브리식 전치표 해시
         const BOT_Z = (() => { let x = 0x2545F491; const nx = () => { x ^= x << 13; x ^= x >>> 17; x ^= x << 5; return x >>> 0; }; const t = []; for (let i = 0; i < 64 * 14 + 40; i++) t.push([nx(), nx()]); return t; })();
@@ -15581,6 +16275,7 @@ const AA = atk && atk.pos, FO = finFoes(sq), AL = finMine(sq);
             for (const m of root) if (m.captured === 'k') return m;
             if (BOT.tt.size > 400000) BOT.tt.clear();
             BOT.noise = opts.noise || 0; botSyncMines(); if (!opts.keepTT) BOT.tt.clear(); BOT.killers = []; BOT.hist = {}; BOT.path = new Set(); BOT.nodes = 0; BOT.abort = false; const t0 = Date.now(); BOT.deadline = t0 + opts.timeMs;
+            if (BOT.ana && !opts.slow && typeof botFast !== 'undefined' && botFast.ok(S)) { const m = botFast.run(S, root, opts); if (m) return m; BOT.abort = false; BOT.nodes = 0; }   // v4.26: 보통 국면은 고속 탐색기
             botOrder(root, null, 0);
             let bestMove = root[0], bestScore = -BOT_MATE, scores = null, doneDepth = 0;
             for (let depth = 1; depth <= opts.maxDepth; depth++) {
@@ -15655,7 +16350,7 @@ const AA = atk && atk.pos, FO = finFoes(sq), AL = finMine(sq);
         let botWorker = null, botWorkerDead = false, botWorkerSeq = 0, botWorkerPending = null;
         function botWorkerSource() {
             const keys = AUG_STATE_FIELDS.map(f => f.key);
-            const fns = [cloneBoard, cloneGameState, botEvaluate, botHash, botFxTick, botFxUndo, botFateKill, botMake, botBalloonTick, botBalloonRevert, botGen, botUnmake, botOrder, botQuiesce, botHasPieces, botSearch, botSyncMines, botFindMoveRaw].map(f => f.toString());
+            const fns = [cloneBoard, cloneGameState, botAnaExtra, botEvaluate, botHash, botFxTick, botFxUndo, botFateKill, botMake, botBalloonTick, botBalloonRevert, botGen, botUnmake, botOrder, botQuiesce, botHasPieces, botSearch, botSyncMines, botFindMoveRaw].map(f => f.toString());
             const main = `
 let lastSig = null;
 self.onmessage = function (e) {
@@ -15674,7 +16369,7 @@ self.onmessage = function (e) {
 };`;
             return [
                 '"use strict";',
-                `const BOT_VAL = ${JSON.stringify(BOT_VAL)}, BOT_MATE = ${BOT_MATE}, BOT_PST = ${JSON.stringify(BOT_PST)}, BOT_PASSED = ${JSON.stringify(BOT_PASSED)}, BOT_Z = ${JSON.stringify(BOT_Z)}, BOT_FASTOPT = { fast: true }, BOT_CAPOPT = { fast: true, captures: true };`,
+                `const BOT_VAL = ${JSON.stringify(BOT_VAL)}, BOT_MATE = ${BOT_MATE}, BOT_PST = ${JSON.stringify(BOT_PST)}, BOT_PASSED = ${JSON.stringify(BOT_PASSED)}, BOT_DY = ${JSON.stringify(BOT_DY)}, BOT_DX = ${JSON.stringify(BOT_DX)}, BOT_Z = ${JSON.stringify(BOT_Z)}, BOT_FASTOPT = { fast: true }, BOT_CAPOPT = { fast: true, captures: true };`,
                 `const botProspectBonus = ${botProspectBonus.toString()};`,
                 `const BOT = { ana: false, mineSet: new Set(), noise: 0, tt: new Map(), nodes: 0, abort: false, deadline: 0, killers: [], hist: {}, path: new Set(), seen: new Map() };`,
                 `let ${keys.join(', ')}, futureAttack = false, myColor = 'w', game = null;`,
@@ -17180,7 +17875,7 @@ self.onmessage = function (e) {
             $p('pt-tab-play').classList.toggle('on', !practiceEditing); $p('pt-tab-edit').classList.toggle('on', practiceEditing);
             document.querySelectorAll('#pt-pal-w button, #pt-pal-b button').forEach(b => b.classList.toggle('sel', !!practiceTool && typeof practiceTool === 'object' && b.dataset.k === practiceTool.color + practiceTool.type));
             $p('pt-tool-move').classList.toggle('on', practiceTool === 'move'); $p('pt-erase').classList.toggle('on', practiceTool === 'erase'); $p('pt-tool-select').classList.toggle('on', practiceTool === 'select');
-            $p('pt-selbox').style.display = practiceTool === 'select' ? 'flex' : 'none'; $p('pt-hint').style.display = practiceTool === 'select' ? 'none' : ''; $p('pt-s-add').classList.toggle('on', practiceAdd); $p('pt-sel-cnt').textContent = practiceMulti.size ? `${practiceMulti.size}칸 선택됨 · 위 기물을 누르면 전부 채워져요` : '보드를 드래그해 영역을 고르세요 (칸을 눌러도 추가/해제)';
+            $p('pt-selbox').style.display = practiceTool === 'select' ? 'flex' : 'none'; document.body.classList.toggle('pt-selecting', practiceTool === 'select'); $p('pt-hint').style.display = practiceTool === 'select' ? 'none' : ''; $p('pt-s-add').classList.toggle('on', practiceAdd); $p('pt-sel-cnt').textContent = practiceMulti.size ? `${practiceMulti.size}칸 선택됨 · 위 기물을 누르면 전부 채워져요` : '보드를 드래그해 영역을 고르세요 (칸을 눌러도 추가/해제)';
             practiceHintUpdate(); practiceBtns(); practiceStatus();
             try { scheduleFit(); } catch (e) {}
         }
